@@ -12,3 +12,7 @@ This repository holds only the app's remote switch file, served by GitHub Pages.
 The app fails closed: with no network or a bad file it keeps the last good copy, and with no copy it uses `false` for both flags. Changing a value here takes effect without a new app release.
 
 Change a value only with the owner's approval.
+
+## m/
+
+The page that a Play by Message link opens: `https://hossamsalem96-sys.github.io/m/#<moves>`. The moves sit after `#`, so the browser never sends them to GitHub. The page tries to open the app and, if the app isn't installed, shows the store buttons (or "Coming soon" until the app is in the stores). It makes no outside requests. GitHub Pages, as the host, keeps the usual web-server logs (visitor IP address and browser).

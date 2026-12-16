@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Play by Message · العب بالرسايل</title>
+<style>
+  :root { color-scheme: light dark; --green: #4e7a3a; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; padding: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+    line-height: 1.5; background: Canvas; color: CanvasText;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .board {
+    width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 12px;
+    background: repeating-conic-gradient(var(--green) 0 25%, #e8edcf 0 50%) 0 0 / 32px 32px;
+  }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  p { margin: 4px 0; }
+  .ar { direction: rtl; }
+  .block { margin: 20px 0; }
+  a.button, span.button {
+    display: block; margin: 10px 0; padding: 14px 16px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; min-height: 48px;
+  }
+  a.primary { background: var(--green); color: #fff; }
+  a.store { border: 2px solid var(--green); color: inherit; }
+  span.soon { border: 2px dashed GrayText; color: GrayText; }
+  .small { font-size: 0.85rem; opacity: 0.8; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="board" aria-hidden="true"></div>
+
+  <section id="game" hidden>
+    <h1>Your friend sent you a chess move</h1>
+    <h1 class="ar" lang="ar">وصلتك نقلة شطرنج من صديقك</h1>
+    <p id="opening">Opening the app… <span class="ar" lang="ar">· جارٍ فتح التطبيق…</span></p>
+    <a id="open" class="button primary" href="#">Open in the app · <span lang="ar">افتح في التطبيق</span></a>
+
+    <div id="stores" class="block" hidden>
+      <p>Don't have the app yet? Get it, then tap your friend's link again.</p>
+      <p class="ar" lang="ar">ليس لديك التطبيق بعد؟ نزّله، ثم اضغط رابط صديقك مرة أخرى.</p>
+      <a id="appstore" class="button store" href="#" hidden>App Store</a>
+      <a id="googleplay" class="button store" href="#" hidden>Google Play</a>
+      <span id="soon" class="button soon" hidden>Coming soon to the App Store and Google Play · <span lang="ar">قريبًا على App Store وGoogle Play</span></span>
+    </div>
+  </section>
+
+  <section id="nogame" hidden>
+    <h1>This link has no game in it</h1>
+    <h1 class="ar" lang="ar">هذا الرابط لا يحتوي على لعبة</h1>
+    <p>Ask your friend to send their move again.</p>
+    <p class="ar" lang="ar">اطلب من صديقك أن يرسل نقلته مرة أخرى.</p>
+  </section>
+
+  <div class="block small">
+    <p>Play by Message: a friendly game, no rating. The game stays in the link; this page sends nothing anywhere.</p>
+    <p class="ar" lang="ar">العب بالرسايل: لعبة ودية بلا تصنيف. اللعبة تبقى داخل الرابط، وهذه الصفحة لا ترسل شيئًا.</p>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  // Store pages. The app is not in the stores yet: until it is, these stay
+  // empty and the page says "Coming soon". Fill in the real addresses here.
+  var APP_STORE_URL = "";   // e.g. "https://apps.apple.com/app/id0000000000"
+  var GOOGLE_PLAY_URL = ""; // e.g. "https://play.google.com/store/apps/details?id=..."
+
+  // Must match the app (MessageGameFormat): version "1", base64url moves,
+  // at most 1,200 characters.
+  var APP_SCHEME = "chessschool";
+  var APP_HOST = "m";
+  var MAX_PAYLOAD = 1200;
+  var STORE_DELAY_MS = 1500;
+
+  function el(id) { return document.getElementById(id); }
+
+  // Opening another game link in this same tab changes only the fragment,
+  // which does not reload the page: start again so the new game is used.
+  window.addEventListener("hashchange", function () {
+    window.location.reload();
+  });
+
+  // The game is in the fragment, which the browser never sends to a server.
+  var payload = window.location.hash.replace(/^#/, "");
+  if (payload.length > MAX_PAYLOAD || !/^1[A-Za-z0-9_-]+$/.test(payload)) {
+    el("nogame").hidden = false;
+    return;
+  }
+
+  var ua = navigator.userAgent;
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var appLink = APP_SCHEME + "://" + APP_HOST + "/" + payload;
+  var openLink = appLink;
+  if (isAndroid) {
+    // Chrome on Android opens custom schemes from intent: addresses.
+    openLink = "intent://" + APP_HOST + "/" + payload +
+      "#Intent;scheme=" + APP_SCHEME +
+      ";action=android.intent.action.VIEW" +
+      ";category=android.intent.category.BROWSABLE" +
+      (GOOGLE_PLAY_URL
+        ? ";S.browser_fallback_url=" + encodeURIComponent(GOOGLE_PLAY_URL)
+        : "") +
+      ";end";
+  }
+
+  el("game").hidden = false;
+  el("open").href = openLink;
+
+  function showStores() {
+    var any = false;
+    if (APP_STORE_URL && !isAndroid) {
+      el("appstore").href = APP_STORE_URL;
+      el("appstore").hidden = false;
+      any = true;
+    }
+    if (GOOGLE_PLAY_URL && !isIOS) {
+      el("googleplay").href = GOOGLE_PLAY_URL;
+      el("googleplay").hidden = false;
+      any = true;
+    }
+    el("soon").hidden = any;
+    el("opening").hidden = true;
+    el("stores").hidden = false;
+  }
+
+  // Try the app once; if this page is still in front a moment later, the
+  // app is probably not installed, so offer the stores.
+  window.setTimeout(function () {
+    if (!document.hidden) { showStores(); }
+  }, STORE_DELAY_MS);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { showStores(); }
+  });
+  window.location.href = openLink;
+})();
+</script>
+</body>
+</html>
