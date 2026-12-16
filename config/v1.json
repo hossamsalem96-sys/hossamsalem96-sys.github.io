@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "default": {
+    "iosPaywallEnabled": false,
+    "onlineEnabled": false
+  },
+  "countries": {
+    "EG": {
+      "iosPaywallEnabled": false,
+      "onlineEnabled": false
+    },
+    "SA": {
+      "iosPaywallEnabled": false,
+      "onlineEnabled": false
+    }
+  }
+}
