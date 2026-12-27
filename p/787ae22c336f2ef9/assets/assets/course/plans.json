@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "plans": [
+  {
+   "id": "free",
+   "entitlements": ["free"],
+   "nameKey": "planFreeName",
+   "audience": "single",
+   "listed": true,
+   "order": 0
+  },
+  {
+   "id": "full_single",
+   "entitlements": ["levels_3_4"],
+   "nameKey": "planFullName",
+   "audience": "single",
+   "listed": true,
+   "order": 1
+  }
+ ]
+}

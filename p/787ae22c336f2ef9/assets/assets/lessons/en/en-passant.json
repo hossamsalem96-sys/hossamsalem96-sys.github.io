@@ -1,0 +1,122 @@
+{
+ "skillId": "en-passant",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "En passant: catching the passing pawn",
+  "adult": "En passant (capturing in passing)"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "double-step",
+   "type": "show",
+   "fen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",
+   "durationMs": 8000,
+   "say": {
+    "kid": "Look: the black pawn moved two squares. Now it stands right next to the white pawn.",
+    "adult": "The black pawn moved two squares from its starting square, from d7 to d5. Now it stands next to the white pawn on e5, on the same rank."
+   },
+   "move": "d7d5",
+   "highlights": [
+    "d5",
+    "e5"
+   ]
+  },
+  {
+   "id": "capture",
+   "type": "show",
+   "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The white pawn can capture it as if it had moved only one square. The white pawn goes to d6, and the black pawn is taken off the board.",
+    "adult": "This is en passant: the white pawn captures diagonally to d6, and the black pawn on d5 is removed from the board."
+   },
+   "move": "e5d6",
+   "highlights": [
+    "d6",
+    "d5"
+   ],
+   "arrows": [
+    [
+     "e5",
+     "d6"
+    ]
+   ]
+  },
+  {
+   "id": "now-or-never",
+   "type": "show",
+   "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Careful: you can do this only on the very next move. If you wait, the chance is gone.",
+    "adult": "The key rule: en passant is allowed only on the move right after the two-square pawn move. If any other move is played first, the right is lost."
+   },
+   "highlights": [
+    "d6"
+   ]
+  },
+  {
+   "id": "ep-left",
+   "type": "move",
+   "fen": "4k3/8/8/2Pp4/8/8/8/4K3 w - d6 0 1",
+   "moves": [
+    "c5d6"
+   ],
+   "say": {
+    "kid": "The black pawn just moved two squares. Your turn: let's capture it as it passes!",
+    "adult": "The black pawn just moved two squares. Your task: capture en passant."
+   },
+   "onCorrect": {
+    "kid": "Great move! We caught it as it passed.",
+    "adult": "Correct! The pawn on c5 captured to d6, and the black pawn on d5 was removed."
+   },
+   "onWrong": {
+    "kid": "Not that one. The white pawn captures diagonally, to the square just behind the black pawn.",
+    "adult": "Not that move. En passant goes to the square the black pawn passed over, which is d6."
+   }
+  },
+  {
+   "id": "ep-right",
+   "type": "move",
+   "fen": "4k3/8/8/5pP1/8/8/8/4K3 w - f6 0 1",
+   "moves": [
+    "g5f6"
+   ],
+   "say": {
+    "kid": "This time from the other side. Let's capture the pawn as it passes.",
+    "adult": "Your task: capture en passant from the other side."
+   },
+   "onCorrect": {
+    "kid": "Great! We reached f6, and the black pawn left the board.",
+    "adult": "Correct! The pawn on g5 captured to f6."
+   },
+   "onWrong": {
+    "kid": "So close! The capture goes diagonally, to the square just behind the black pawn.",
+    "adult": "Not that move. The black pawn passed over f6, so that is where you capture."
+   }
+  },
+  {
+   "id": "ep-two-ways",
+   "type": "move",
+   "fen": "4k3/8/8/3PpP2/8/8/8/4K3 w - e6 0 1",
+   "moves": [
+    "d5e6",
+    "f5e6"
+   ],
+   "say": {
+    "kid": "Two white pawns stand next to the black pawn. Either one can capture en passant.",
+    "adult": "Your task: capture en passant. There is more than one correct answer."
+   },
+   "onCorrect": {
+    "kid": "Great move! Either pawn would work.",
+    "adult": "Correct! Both pawns, on d5 and f5, can capture to e6."
+   },
+   "onWrong": {
+    "kid": "Not that one. Capture diagonally to e6, behind the black pawn.",
+    "adult": "Not that move. En passant here goes to e6, from d5 or from f5."
+   }
+  }
+ ]
+}

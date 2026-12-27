@@ -1,0 +1,121 @@
+{
+ "skillId": "king-and-pawn-endgame",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The pawn moves up, the king helps",
+  "adult": "King and pawn endgames: the basic rules"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "square-rule",
+   "type": "show",
+   "fen": "8/8/8/8/P4k2/8/8/7K w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The \"rule of the square\": draw a square from the pawn to the last rank. If the black king is outside it, the pawn gets there on its own.",
+    "adult": "The rule of the square: after a5, the square runs from a5 to d8. The black king on f4 can't get inside it, so the pawn promotes with no help."
+   },
+   "move": "a4a5",
+   "highlights": [
+    "a5",
+    "d5",
+    "d8",
+    "a8"
+   ]
+  },
+  {
+   "id": "inside",
+   "type": "show",
+   "fen": "8/8/8/8/P2k4/8/8/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Here the black king is close and steps into the square easily. So the pawn needs help from the white king.",
+    "adult": "The king on d4 can step into the square and catch the pawn. The white king is far away, so the result is a draw."
+   },
+   "highlights": [
+    "a5",
+    "d5",
+    "d8",
+    "a8"
+   ]
+  },
+  {
+   "id": "escort",
+   "type": "show",
+   "fen": "4k3/8/3K4/3P4/8/8/8/8 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The white king walks in front of the pawn and guards its path.",
+    "adult": "Kc7: the king controls d7 and d8, so the pawn marches on to promotion."
+   },
+   "move": "d6c7",
+   "highlights": [
+    "d7",
+    "d8"
+   ]
+  },
+  {
+   "id": "race",
+   "type": "move",
+   "fen": "8/8/8/8/1P4k1/8/8/7K w - - 0 1",
+   "moves": [
+    "b4b5"
+   ],
+   "say": {
+    "kid": "The white king is far away, and the black king is outside the square. Push the pawn right now!",
+    "adult": "Your task: use the rule of the square."
+   },
+   "onCorrect": {
+    "kid": "Great move! The black king will not catch the pawn.",
+    "adult": "Correct! b5, and the black king is outside the square."
+   },
+   "onWrong": {
+    "kid": "Not that one. A king move wastes time. The pawn is the one that moves forward.",
+    "adult": "Not that one. Push the pawn now."
+   }
+  },
+  {
+   "id": "protect-queen-square",
+   "type": "move",
+   "fen": "8/3Pk3/2K5/8/8/8/8/8 w - - 0 1",
+   "moves": [
+    "c6c7"
+   ],
+   "say": {
+    "kid": "If the pawn promotes now, the black king takes the new queen. First, the white king guards the promotion square!",
+    "adult": "Your task: protect the promotion square d8 before you promote."
+   },
+   "onCorrect": {
+    "kid": "Well done! The white king guards d8 now, so the pawn can promote safely.",
+    "adult": "Correct! Kc7, and d8 is now protected."
+   },
+   "onWrong": {
+    "kid": "Not that one. First the white king stands next to d8, then the pawn promotes.",
+    "adult": "Not that one. Find a king square that guards both d8 and the pawn."
+   }
+  },
+  {
+   "id": "sixth-rank",
+   "type": "move",
+   "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+   "moves": [
+    "d6c6",
+    "d6e6"
+   ],
+   "say": {
+    "kid": "The white king is in front of the pawn. Move it to a square that controls the path in front of the pawn.",
+    "adult": "Your task: a king move that lets the pawn advance safely."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now the pawn can walk all the way to the last rank.",
+    "adult": "Correct! The king controls the squares in front of the pawn, and the win is sure."
+   },
+   "onWrong": {
+    "kid": "Not that one. The white king stays on the 6th rank, on a file next to the pawn.",
+    "adult": "Not that one. The king stays on the 6th rank, on a file next to the pawn's file."
+   }
+  }
+ ]
+}

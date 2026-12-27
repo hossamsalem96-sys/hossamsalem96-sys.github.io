@@ -1,0 +1,120 @@
+{
+ "skillId": "removing-the-defender",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Let's remove the guard",
+  "adult": "Removing the defender"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "guard",
+   "type": "show",
+   "fen": "6k1/4nppp/8/3b4/8/8/5PPP/3R2K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The white rook attacks the bishop, but the knight guards it. If the rook takes the bishop, the knight takes the rook.",
+    "adult": "The bishop on d5 is defended by the knight on e7, so Rxd5 gives up the rook for a bishop."
+   },
+   "arrows": [
+    [
+     "e7",
+     "d5"
+    ],
+    [
+     "d1",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "id": "take-guard",
+   "type": "show",
+   "fen": "6k1/4nppp/8/3b4/8/B7/5PPP/3R2K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The fix: take the guard first! The white bishop takes the knight, and the black bishop is left alone.",
+    "adult": "Removing the defender: after Bxe7, the bishop on d5 has no defender."
+   },
+   "move": "a3e7"
+  },
+  {
+   "id": "chase-guard",
+   "type": "show",
+   "fen": "6k1/5ppp/8/4n3/2b5/8/3P1PPP/2R3K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "You can also chase the guard away: the pawn steps forward and attacks the knight. If the knight moves, the bishop has no guard.",
+    "adult": "Chasing the defender: d4 attacks the knight. If it moves away, c4 is left unguarded."
+   },
+   "move": "d2d4",
+   "arrows": [
+    [
+     "c1",
+     "c4"
+    ]
+   ]
+  },
+  {
+   "id": "capture-guard",
+   "type": "move",
+   "fen": "6k1/5ppp/5n2/3b2B1/8/8/5PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "g5f6"
+   ],
+   "say": {
+    "kid": "The knight guards the bishop on d5. Let's take the guard!",
+    "adult": "Your task: remove the bishop's defender."
+   },
+   "onCorrect": {
+    "kid": "Great move! The guard is gone, so the black bishop has no defender against the rook.",
+    "adult": "Correct! After Bxf6, the bishop on d5 is no longer defended."
+   },
+   "onWrong": {
+    "kid": "Not that one. First take the knight that guards the bishop.",
+    "adult": "Not that one. Capture on f6 first."
+   }
+  },
+  {
+   "id": "chase-task",
+   "type": "move",
+   "fen": "6k1/5pp1/7p/4n3/2b5/8/5PPP/2R3K1 w - - 0 1",
+   "moves": [
+    "f2f4"
+   ],
+   "say": {
+    "kid": "The knight guards the bishop. Let's chase it away with a pawn!",
+    "adult": "Your task: chase the defender away with a pawn."
+   },
+   "onCorrect": {
+    "kid": "Well done! The knight is attacked now. If it moves, the bishop has no guard against the rook.",
+    "adult": "Correct! f4 attacks the knight on e5."
+   },
+   "onWrong": {
+    "kid": "Not that one. Push a pawn that attacks the knight on e5.",
+    "adult": "Not that one. You need a pawn that attacks e5."
+   }
+  },
+  {
+   "id": "check-guard",
+   "type": "move",
+   "fen": "6k1/4bp1p/5n2/3N2B1/8/8/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "d5e7"
+   ],
+   "say": {
+    "kid": "The black bishop guards the knight. Let's take it with check!",
+    "adult": "Your task: take the defender with check."
+   },
+   "onCorrect": {
+    "kid": "Great move! That is check, and next your bishop can take the knight.",
+    "adult": "Correct! Nxe7+, then Bxf6."
+   },
+   "onWrong": {
+    "kid": "Not that one. Your knight takes the bishop on e7.",
+    "adult": "Not that one. The answer is Nxe7+."
+   }
+  }
+ ]
+}

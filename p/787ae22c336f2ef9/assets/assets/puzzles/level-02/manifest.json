@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "level": 2,
+  "version": 3,
+  "minAppVersion": 1,
+  "files": [
+    {
+      "path": "puzzles.json.gz",
+      "size": 589360,
+      "sha256": "6ccc961c31ce163e3b9042e6b714b158897582b70f697bbaaeffe7b84f9d161d"
+    }
+  ],
+  "totalSize": 589360
+}

@@ -1,0 +1,127 @@
+{
+ "skillId": "pin",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The pin: a piece that can't move",
+  "adult": "The pin and how to use it"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "absolute",
+   "type": "show",
+   "fen": "4k3/8/2n5/1B6/8/8/5PPP/6K1 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The knight can't move, because its king is behind it.",
+    "adult": "A pin against the king: the knight on c6 is not allowed to move. Any knight move would put the king in check from the bishop."
+   },
+   "highlights": [
+    "c6"
+   ],
+   "arrows": [
+    [
+     "b5",
+     "e8"
+    ]
+   ]
+  },
+  {
+   "id": "relative",
+   "type": "show",
+   "fen": "3qk2r/8/5n2/6B1/8/8/5PPP/6K1 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Here the bishop pins the knight to the queen. The knight may move, but then the queen behind it gets captured.",
+    "adult": "This is a pin against the queen: a knight move is legal, but it costs Black the queen on d8."
+   },
+   "highlights": [
+    "f6"
+   ],
+   "arrows": [
+    [
+     "g5",
+     "d8"
+    ]
+   ]
+  },
+  {
+   "id": "attack-pinned",
+   "type": "show",
+   "fen": "4k3/8/2n5/1B6/3P4/8/5PPP/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A pinned piece can't run away. Let's attack it with a pawn and win it!",
+    "adult": "Attack the pinned piece with a cheaper piece: d5. The knight can't step away."
+   },
+   "move": "d4d5",
+   "arrows": [
+    [
+     "d5",
+     "c6"
+    ]
+   ]
+  },
+  {
+   "id": "pin-knight",
+   "type": "move",
+   "fen": "4k3/8/2n5/8/8/8/5PPP/5BK1 w - - 0 1",
+   "moves": [
+    "f1b5"
+   ],
+   "say": {
+    "kid": "Your turn: pin the knight to the king with your bishop!",
+    "adult": "Your task: pin the black knight to its king."
+   },
+   "onCorrect": {
+    "kid": "Great move! The knight is pinned now. It can't move.",
+    "adult": "Correct! Bb5 pins the knight on the diagonal."
+   },
+   "onWrong": {
+    "kid": "Not that one. Put the bishop on the diagonal that joins the knight and the king.",
+    "adult": "Not that one. The bishop belongs on the a4–e8 diagonal."
+   }
+  },
+  {
+   "id": "pin-rook",
+   "type": "move",
+   "fen": "4k3/4n3/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "d1e1"
+   ],
+   "say": {
+    "kid": "Now use the rook: pin the knight to the king!",
+    "adult": "Your task: pin the knight with the rook."
+   },
+   "onCorrect": {
+    "kid": "Well done! The knight is pinned on the king's file.",
+    "adult": "Correct! After Re1, the knight on e7 can't move."
+   },
+   "onWrong": {
+    "kid": "Not that one. Put the rook on the file with the knight and the king.",
+    "adult": "Not that one. The rook belongs on the e-file."
+   }
+  },
+  {
+   "id": "find-pinned",
+   "type": "find",
+   "fen": "4k3/4b3/2n2n2/1B6/8/8/5PPP/6K1 w - - 0 1",
+   "squares": [
+    "c6"
+   ],
+   "say": {
+    "kid": "Tap the black piece that is pinned.",
+    "adult": "Your task: find the pinned piece."
+   },
+   "onCorrect": {
+    "kid": "Great! The bishop pins this knight to the king.",
+    "adult": "Correct! The knight on c6 is pinned by the bishop on b5."
+   },
+   "onWrong": {
+    "kid": "Not that one. The pinned piece stands between the white bishop and the black king.",
+    "adult": "Not that one. Look for the piece standing between b5 and e8."
+   }
+  }
+ ]
+}

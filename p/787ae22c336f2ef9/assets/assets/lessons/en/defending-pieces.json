@@ -1,0 +1,129 @@
+{
+ "skillId": "defending-pieces",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Let's protect our pieces",
+  "adult": "How do we protect our pieces?"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "protected",
+   "type": "show",
+   "fen": "3rk3/8/8/8/3N4/2P5/8/4K3 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The black rook attacks the knight. But the pawn on c3 protects it. If the rook takes the knight, the pawn takes the rook.",
+    "adult": "The knight on d4 is protected by the pawn on c3. If Black plays Rxd4, White answers cxd4, and Black loses a rook (5) for a knight (3)."
+   },
+   "highlights": [
+    "d4"
+   ],
+   "arrows": [
+    [
+     "c3",
+     "d4"
+    ],
+    [
+     "d8",
+     "d4"
+    ]
+   ]
+  },
+  {
+   "id": "hanging",
+   "type": "show",
+   "fen": "4rk2/8/8/8/4B3/8/5PPP/6K1 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Nobody protects this bishop. The black rook takes it for free!",
+    "adult": "A piece that no other piece protects is called a hanging piece. Here Black takes the bishop on e4 for free."
+   },
+   "move": "e8e4"
+  },
+  {
+   "id": "two-ways",
+   "type": "show",
+   "fen": "3r2k1/5ppp/8/8/3B4/8/2P2PPP/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "When a piece is in danger, you have two choices: move it away or protect it. Here the pawn moves to c3 and protects the bishop.",
+    "adult": "A threatened piece has two options: move away, or get protection. The move c3 protects the bishop on d4."
+   },
+   "move": "c2c3",
+   "arrows": [
+    [
+     "c3",
+     "d4"
+    ]
+   ]
+  },
+  {
+   "id": "defend-bishop",
+   "type": "move",
+   "fen": "4r1k1/5ppp/8/8/4B3/8/3P1PPP/6K1 w - - 0 1",
+   "moves": [
+    "d2d3",
+    "f2f3"
+   ],
+   "say": {
+    "kid": "The black rook attacks the bishop. Let's protect it with a pawn!",
+    "adult": "Your task: protect the bishop on e4 with a pawn."
+   },
+   "onCorrect": {
+    "kid": "Great move! The bishop is protected now. If the rook takes it, the pawn takes the rook.",
+    "adult": "Correct! The pawn now protects e4."
+   },
+   "onWrong": {
+    "kid": "Not that one. Protect the bishop, don't move it. Find a pawn that steps one square forward and stands diagonally just behind the bishop.",
+    "adult": "Not that one. One step forward with the d2 or f2 pawn protects e4."
+   }
+  },
+  {
+   "id": "find-hanging",
+   "type": "find",
+   "fen": "4k3/3p4/2n5/8/6b1/8/8/4K3 w - - 0 1",
+   "squares": [
+    "g4"
+   ],
+   "say": {
+    "kid": "Let's pick the black piece that nobody protects.",
+    "adult": "Your task: find the hanging black piece."
+   },
+   "onCorrect": {
+    "kid": "Great! This bishop is all alone, and nobody protects it.",
+    "adult": "Correct! The bishop on g4 has no protection."
+   },
+   "onWrong": {
+    "kid": "Not that one. Look for a black piece that stands alone with no protection.",
+    "adult": "Not that one. The piece you want is not protected by any black piece."
+   }
+  },
+  {
+   "id": "run-away",
+   "type": "move",
+   "fen": "4r1k1/5ppp/8/4N3/8/7P/5PP1/6K1 w - - 0 1",
+   "moves": [
+    "e5d7",
+    "e5c6",
+    "e5g4",
+    "e5c4",
+    "e5f3",
+    "e5d3"
+   ],
+   "say": {
+    "kid": "Our knight is in danger! Let's move it to a square where Black cannot take it.",
+    "adult": "The knight on e5 is attacked by the rook. Your task: move it to a safe square."
+   },
+   "onCorrect": {
+    "kid": "Great! The knight is safe now.",
+    "adult": "Correct! Black does not attack this square."
+   },
+   "onWrong": {
+    "kid": "Not that one. Either the knight stayed where it was, or Black can take it there. Let's find a safe square.",
+    "adult": "Not that one. You need a square for the knight that no black piece attacks."
+   }
+  }
+ ]
+}

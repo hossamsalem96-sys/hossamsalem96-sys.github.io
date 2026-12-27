@@ -1,0 +1,112 @@
+{
+ "skillId": "piece-values",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Every piece has a value",
+  "adult": "The value of each piece"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "minor",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/PNB5/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Every piece has a value: pawn 1, knight 3, bishop 3.",
+    "adult": "Rough values: a pawn is worth 1, a knight 3, and a bishop 3."
+   },
+   "highlights": [
+    "a2",
+    "b2",
+    "c2"
+   ]
+  },
+  {
+   "id": "major",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/RQ6/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Rook 5, and queen 9! We don't give the king a number, because it matters more than anything.",
+    "adult": "A rook is worth 5, and a queen 9. The king has no point value, because losing it means losing the game."
+   },
+   "highlights": [
+    "a2",
+    "b2"
+   ]
+  },
+  {
+   "id": "trade",
+   "type": "show",
+   "fen": "4k3/8/8/3r4/4P3/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Capturing a rook (5) with a pawn (1) is a great deal!",
+    "adult": "Capturing a rook (5) with a pawn (1) is a big gain."
+   },
+   "move": "e4d5"
+  },
+  {
+   "id": "best-knight",
+   "type": "move",
+   "fen": "4k3/8/8/2p3r1/4N3/8/8/4K3 w - - 0 1",
+   "moves": [
+    "e4g5"
+   ],
+   "say": {
+    "kid": "The knight can capture two pieces. Let's take the one worth more!",
+    "adult": "Task: make the capture worth the most."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The rook is worth 5, and the pawn only 1.",
+    "adult": "Correct! The rook is worth more than the pawn."
+   },
+   "onWrong": {
+    "kid": "There is a piece worth more than the pawn. Look again.",
+    "adult": "There is a target worth more than the pawn."
+   }
+  },
+  {
+   "id": "best-queen",
+   "type": "move",
+   "fen": "4k3/8/8/3n4/p7/8/8/3QK3 w - - 0 1",
+   "moves": [
+    "d1d5"
+   ],
+   "say": {
+    "kid": "The queen can reach a pawn and a knight. Let's take the one worth more!",
+    "adult": "Task: capture the piece worth the most."
+   },
+   "onCorrect": {
+    "kid": "Great! The knight (3) is better than the pawn.",
+    "adult": "Excellent! The knight is worth 3, and the pawn only 1."
+   },
+   "onWrong": {
+    "kid": "The pawn is worth only 1. There is a piece worth more.",
+    "adult": "The knight on d5 is worth more than the pawn."
+   }
+  },
+  {
+   "id": "best-pawn",
+   "type": "move",
+   "fen": "4k3/8/8/2b1r3/3P4/8/8/7K w - - 0 1",
+   "moves": [
+    "d4e5"
+   ],
+   "say": {
+    "kid": "Last one: bishop or rook?",
+    "adult": "Last task: the bishop on c5 or the rook on e5?"
+   },
+   "onCorrect": {
+    "kid": "Great! The rook is worth 5, and the bishop 3.",
+    "adult": "Correct! The rook is worth more."
+   },
+   "onWrong": {
+    "kid": "The bishop is worth 3, and the rook 5. Take the one worth more.",
+    "adult": "The rook (5) is worth more than the bishop (3)."
+   }
+  }
+ ]
+}

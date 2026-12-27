@@ -1,0 +1,121 @@
+{
+ "skillId": "castling",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Castling: keep your king safe",
+  "adult": "Castling: protecting the king"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "short",
+   "type": "show",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Castling is a special move. The king moves two squares toward a rook. Then the rook jumps over the king and stands next to it.",
+    "adult": "This is castling. The king moves two squares toward the rook, and the rook jumps over to stand next to it. Now the king is safer, and the rook joins the game."
+   },
+   "move": "e1g1",
+   "highlights": [
+    "g1",
+    "f1"
+   ]
+  },
+  {
+   "id": "long",
+   "type": "show",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "durationMs": 8000,
+   "say": {
+    "kid": "You can also castle on the queen's side. The king still moves just two squares, and the rook lands on d1.",
+    "adult": "Long castling, on the queenside: the king goes to c1, and the rook stands on d1."
+   },
+   "move": "e1c1",
+   "highlights": [
+    "c1",
+    "d1"
+   ]
+  },
+  {
+   "id": "rules",
+   "type": "show",
+   "fen": "4k3/8/8/8/2b5/8/7P/R3K2R w KQ - 0 1",
+   "durationMs": 11000,
+   "say": {
+    "kid": "Castling has rules. The king and the rook have not moved yet. No pieces stand between them. The king is not in check. The king does not cross an attacked square. Here the bishop attacks f1, so you cannot castle toward h1.",
+    "adult": "The rules: the king and the rook have not moved before. The squares between them are empty. The king is not in check. The king does not pass through or land on an attacked square. The black bishop attacks f1, so kingside castling is not allowed."
+   },
+   "highlights": [
+    "f1"
+   ],
+   "arrows": [
+    [
+     "c4",
+     "f1"
+    ]
+   ]
+  },
+  {
+   "id": "castle-short",
+   "type": "move",
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+   "moves": [
+    "e1g1"
+   ],
+   "say": {
+    "kid": "Your turn! Let's castle toward the nearer rook.",
+    "adult": "Your task: castle kingside."
+   },
+   "onCorrect": {
+    "kid": "Great move! The king is safe, and the rook is ready to play.",
+    "adult": "Correct! The king is safe, and the rook is closer to the center."
+   },
+   "onWrong": {
+    "kid": "That is not castling. The king moves two squares toward the rook on h1.",
+    "adult": "Not that one. When you castle, the king moves two squares toward the rook."
+   }
+  },
+  {
+   "id": "castle-long",
+   "type": "move",
+   "fen": "r3kbnr/pppqpppp/2n1b3/3p4/3P1B2/2N5/PPPQPPPP/R3KBNR w KQkq - 6 5",
+   "moves": [
+    "e1c1"
+   ],
+   "say": {
+    "kid": "This time, let's castle toward the queen's side.",
+    "adult": "Your task: castle queenside."
+   },
+   "onCorrect": {
+    "kid": "Great! The rook stands ready on d1.",
+    "adult": "Correct! The king is now on c1, and the rook is on d1."
+   },
+   "onWrong": {
+    "kid": "Not quite. The king moves two squares toward the rook on a1.",
+    "adult": "Not that one. The king moves two squares toward the rook on a1."
+   }
+  },
+  {
+   "id": "allowed-side",
+   "type": "move",
+   "fen": "4k3/8/8/8/2b5/8/7P/R3K2R w KQ - 0 1",
+   "moves": [
+    "e1c1"
+   ],
+   "say": {
+    "kid": "Let's castle! But first: which side is allowed?",
+    "adult": "Your task: castle on the side where it is allowed."
+   },
+   "onCorrect": {
+    "kid": "Great move! The bishop blocks the h1 side, so we castled on the other side.",
+    "adult": "Correct! f1 is attacked, so kingside castling is not allowed, but queenside castling is."
+   },
+   "onWrong": {
+    "kid": "Not quite. You need to castle, and the king cannot cross a square the bishop attacks.",
+    "adult": "Not that one. You need to castle without the king passing through an attacked square."
+   }
+  }
+ ]
+}

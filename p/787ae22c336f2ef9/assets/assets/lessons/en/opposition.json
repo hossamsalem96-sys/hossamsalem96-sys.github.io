@@ -1,0 +1,114 @@
+{
+ "skillId": "opposition",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Kings face to face",
+  "adult": "The opposition in king endgames"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "face",
+   "type": "show",
+   "fen": "8/8/3k4/8/3K4/3P4/8/8 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The two kings face each other with one square between them. The side whose turn it is must step aside. This is called \"the opposition\".",
+    "adult": "The opposition: the kings are on the same file with one square between them. The side that does NOT have to move has the opposition. Here it is Black's move, so White has the opposition."
+   },
+   "highlights": [
+    "d4",
+    "d5",
+    "d6"
+   ]
+  },
+  {
+   "id": "give-way",
+   "type": "show",
+   "fen": "8/8/3k4/8/3K4/3P4/8/8 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "It's Black's turn, so the black king must step away.",
+    "adult": "Black has to make way: Ke6."
+   },
+   "move": "d6e6"
+  },
+  {
+   "id": "go-through",
+   "type": "show",
+   "fen": "8/8/4k3/8/3K4/3P4/8/8 w - - 1 2",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The white king gets past and moves up in front of the pawn.",
+    "adult": "After Kc5, the white king stands on a key square in front of the pawn (c5, d5 or e5). From here, White wins with correct play."
+   },
+   "move": "d4c5",
+   "highlights": [
+    "c5",
+    "d5",
+    "e5"
+   ]
+  },
+  {
+   "id": "take-it",
+   "type": "move",
+   "fen": "8/8/8/3k4/8/4K3/3P4/8 w - - 0 1",
+   "moves": [
+    "e3d3"
+   ],
+   "say": {
+    "kid": "Your task: take the opposition. The white king stands facing the black king.",
+    "adult": "Your task: take the opposition now."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now it's Black's turn, so Black must step aside.",
+    "adult": "Correct! Kd3."
+   },
+   "onWrong": {
+    "kid": "Not that one. Put the two kings on one file, with one square between them.",
+    "adult": "Not that one. You need the kings on the same file with one square between them."
+   }
+  },
+  {
+   "id": "defend-1",
+   "type": "move",
+   "fen": "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1",
+   "moves": [
+    "e8e7"
+   ],
+   "say": {
+    "kid": "Now you play Black, and you only have your king. Take the opposition to stop the pawn!",
+    "adult": "This time you play Black: you defend by taking the opposition."
+   },
+   "onCorrect": {
+    "kid": "Well done! The white king can't get past.",
+    "adult": "Correct! Ke7, and with careful defense the game ends in a draw."
+   },
+   "onWrong": {
+    "kid": "Not that one. The white king will get past. Put the black king facing it, with one square between them.",
+    "adult": "Not that one. You need the direct opposition."
+   }
+  },
+  {
+   "id": "defend-2",
+   "type": "move",
+   "fen": "8/8/2k5/8/3K4/3P4/8/8 b - - 0 1",
+   "moves": [
+    "c6d6"
+   ],
+   "say": {
+    "kid": "You play Black again: the opposition stops the white king.",
+    "adult": "Black again: your task is to take the opposition."
+   },
+   "onCorrect": {
+    "kid": "Great move! The kings face each other, and it's White's turn.",
+    "adult": "Correct! Kd6."
+   },
+   "onWrong": {
+    "kid": "Not that one. The black king stands in front of the white king, on the same file.",
+    "adult": "Not that one. Same file, with one square between the kings."
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "rules": [
+  {
+   "entitlement": "free",
+   "maxLevel": 2,
+   "puzzles": "unlimited",
+   "review": "basic",
+   "mediaQuality": "standard"
+  },
+  {
+   "entitlement": "levels_3_4",
+   "maxLevel": 4,
+   "puzzles": "unlimited",
+   "review": "full",
+   "mediaQuality": "standard"
+  }
+ ]
+}

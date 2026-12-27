@@ -1,0 +1,120 @@
+{
+ "skillId": "mate-in-two",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Two moves to checkmate",
+  "adult": "Solving mate-in-two puzzles"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "plan",
+   "type": "show",
+   "fen": "4r2k/6pp/7N/3Q4/8/8/8/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "In a mate in two, your first move leaves Black only one reply. Your second move is checkmate.",
+    "adult": "The idea: a first move that forces Black, often a check. Black has only one reply, and then checkmate follows."
+   },
+   "highlights": [
+    "g8",
+    "f7"
+   ]
+  },
+  {
+   "id": "sacrifice",
+   "type": "show",
+   "fen": "4r2k/6pp/7N/3Q4/8/8/8/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A sacrifice! The queen goes to g8 and gives check. The knight on h6 guards the queen, so the king can't take her.",
+    "adult": "Qg8+! The king can't take the queen, because the knight on h6 controls g8."
+   },
+   "move": "d5g8"
+  },
+  {
+   "id": "forced",
+   "type": "show",
+   "fen": "4r1Qk/6pp/7N/8/8/8/8/6K1 b - - 1 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Black has only one reply: the rook takes the queen.",
+    "adult": "Black has nothing but Rxg8."
+   },
+   "move": "e8g8"
+  },
+  {
+   "id": "mate",
+   "type": "show",
+   "fen": "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 2",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Now the knight jumps to f7: it's a smothered mate!",
+    "adult": "Nf7#: the king is trapped by its own pieces, and mate comes on the second move."
+   },
+   "move": "h6f7"
+  },
+  {
+   "id": "smothered-two",
+   "type": "move",
+   "fen": "k2r4/pp6/N7/4Q3/8/8/8/6K1 w - - 0 1",
+   "moves": [
+    "e5b8"
+   ],
+   "say": {
+    "kid": "Your task: checkmate in two moves. Start by giving up the queen!",
+    "adult": "Your task: checkmate in two moves. What is the first move?"
+   },
+   "onCorrect": {
+    "kid": "Great move! The rook will take the queen, then the knight gives checkmate from c7.",
+    "adult": "Correct! Qb8+ Rxb8, then Nc7#."
+   },
+   "onWrong": {
+    "kid": "Not that one. Start with a queen check on a square the knight guards.",
+    "adult": "Not that one. The first move is a queen check on b8."
+   }
+  },
+  {
+   "id": "back-rank-two",
+   "type": "move",
+   "fen": "2r3k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1",
+   "moves": [
+    "e2e8"
+   ],
+   "say": {
+    "kid": "The two rooks are on one file, one behind the other. What is the first move for checkmate in two?",
+    "adult": "Your task: checkmate in two moves on the back rank."
+   },
+   "onCorrect": {
+    "kid": "Well done! If the black rook takes, the other white rook takes back, and it's checkmate.",
+    "adult": "Correct! Re8+ Rxe8, then Rxe8#."
+   },
+   "onWrong": {
+    "kid": "Not that one. The front rook gives check on the last rank.",
+    "adult": "Not that one. Start with Re8+."
+   }
+  },
+  {
+   "id": "ladder-two",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/8/1R6/R5K1 w - - 0 1",
+   "moves": [
+    "a1a7",
+    "b2b7"
+   ],
+   "say": {
+    "kid": "Two rooks against a lone king. First close one rank, then checkmate comes.",
+    "adult": "Your task: checkmate in two moves with the two rooks. What is the first move?"
+   },
+   "onCorrect": {
+    "kid": "Great move! The king is trapped on the last rank, and the other rook finishes the checkmate.",
+    "adult": "Correct! One rook closes the 7th rank, and mate comes on the 8th rank."
+   },
+   "onWrong": {
+    "kid": "Not that one. Put a rook on the 7th rank to trap the king.",
+    "adult": "Not that one. Close the 7th rank with one of the rooks."
+   }
+  }
+ ]
+}

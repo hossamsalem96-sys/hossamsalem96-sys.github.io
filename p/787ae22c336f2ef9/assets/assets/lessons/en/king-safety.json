@@ -1,0 +1,120 @@
+{
+ "skillId": "king-safety",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "A safe king",
+  "adult": "King safety and castling"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "castle-early",
+   "type": "show",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A king in the middle is open to attack from every piece. Castling early moves it toward the corner, away from danger.",
+    "adult": "A king in the center is in danger when lines open. It is best to castle early, after you develop your knight and bishop."
+   },
+   "move": "e1g1"
+  },
+  {
+   "id": "pawn-shield",
+   "type": "show",
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 1 6",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The three pawns in front of the king are a wall that protects it. It is best to leave them where they are.",
+    "adult": "The pawns on f2, g2 and h2 are the king's pawn shield. Every move of these pawns without a good reason makes the shield weaker."
+   },
+   "highlights": [
+    "f2",
+    "g2",
+    "h2"
+   ]
+  },
+  {
+   "id": "weak-pawns",
+   "type": "show",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+   "durationMs": 9000,
+   "say": {
+    "kid": "White moved the pawns in front of the king. So the black queen gives checkmate at once!",
+    "adult": "The moves f3 and g4 opened the diagonal to h4. The queen goes to h4 and gives checkmate. That is why it is unwise to move the king's pawns early."
+   },
+   "move": "d8h4",
+   "arrows": [
+    [
+     "d8",
+     "h4"
+    ]
+   ]
+  },
+  {
+   "id": "castle-task",
+   "type": "move",
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+   "moves": [
+    "e1g1"
+   ],
+   "say": {
+    "kid": "Your turn! Let's make the king safe by castling.",
+    "adult": "Your task: make your king safe."
+   },
+   "onCorrect": {
+    "kid": "Great move! The king is hiding behind its pawns.",
+    "adult": "Correct! Castling kingside puts the king behind its pawn shield."
+   },
+   "onWrong": {
+    "kid": "Not that one. When you castle, the king moves two squares toward the rook on h1.",
+    "adult": "Not that move. Castle: move the king from e1 to g1."
+   }
+  },
+  {
+   "id": "shield-task",
+   "type": "find",
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 1 6",
+   "squares": [
+    "f2",
+    "g2",
+    "h2"
+   ],
+   "say": {
+    "kid": "Your task: pick a pawn from the wall that protects the king.",
+    "adult": "Your task: pick a pawn from the king's shield."
+   },
+   "onCorrect": {
+    "kid": "Great! This is one of the pawns that protect the king.",
+    "adult": "Correct! This pawn is part of the king's shield."
+   },
+   "onWrong": {
+    "kid": "Not that one. The wall is the pawns right in front of the king.",
+    "adult": "Not that square. The shield is the pawns standing right in front of the king."
+   }
+  },
+  {
+   "id": "defend-task",
+   "type": "move",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "moves": [
+    "g7g6",
+    "d8e7",
+    "d8f6",
+    "g8h6"
+   ],
+   "say": {
+    "kid": "The white queen and bishop want to take f7 and give checkmate. Your task: protect f7, or block the way!",
+    "adult": "White threatens Qxf7 with checkmate. Your task: protect f7, or cut the line of attack."
+   },
+   "onCorrect": {
+    "kid": "Great move! We stopped the checkmate.",
+    "adult": "Correct! Now f7 is protected, or the line of attack is cut."
+   },
+   "onWrong": {
+    "kid": "Not that one. Either f7 is still in danger, or the move gives away material. Protect f7, or block the path of the queen.",
+    "adult": "Not that move. Protect f7 with a piece, or close the queen's diagonal with a pawn on g6."
+   }
+  }
+ ]
+}

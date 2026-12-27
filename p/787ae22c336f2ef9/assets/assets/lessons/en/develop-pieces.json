@@ -1,0 +1,127 @@
+{
+ "skillId": "develop-pieces",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Bring your pieces out early",
+  "adult": "Developing your pieces in the opening"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "knights-out",
+   "type": "show",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+   "durationMs": 9000,
+   "say": {
+    "kid": "At the start, bring out your knights and bishops. That way they join the game early.",
+    "adult": "Development means moving your knights and bishops from the first rank to active squares. A good start is a knight toward the center, like g1 to f3."
+   },
+   "move": "g1f3",
+   "arrows": [
+    [
+     "g1",
+     "f3"
+    ],
+    [
+     "b1",
+     "c3"
+    ]
+   ]
+  },
+  {
+   "id": "bishop-out",
+   "type": "show",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "durationMs": 9000,
+   "say": {
+    "kid": "After the knight, the bishop comes out onto an open diagonal. Now there is room to castle.",
+    "adult": "Bc4 puts the bishop on a diagonal that reaches f7. It also clears the squares between the king and the rook, so castling becomes possible."
+   },
+   "move": "f1c4",
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ]
+  },
+  {
+   "id": "queen-early",
+   "type": "show",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "durationMs": 9000,
+   "say": {
+    "kid": "If the queen comes out too early, the other side chases it while bringing out pieces. Here Black attacks the queen with a pawn.",
+    "adult": "An early queen becomes a target: g6 attacks it, so White loses a move running away, and Black gains time."
+   },
+   "move": "g7g6",
+   "arrows": [
+    [
+     "g6",
+     "h5"
+    ]
+   ]
+  },
+  {
+   "id": "knight-task",
+   "type": "move",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+   "moves": [
+    "g1f3"
+   ],
+   "say": {
+    "kid": "Your turn! Let's bring the knight from g1 to f3, where it sees the middle.",
+    "adult": "Your task: develop the g1 knight to its best square."
+   },
+   "onCorrect": {
+    "kid": "Great move! The knight is out, it sees the middle, and it attacks the pawn too.",
+    "adult": "Correct! Nf3 develops with pressure on e5."
+   },
+   "onWrong": {
+    "kid": "Not that one. The g1 knight belongs on f3.",
+    "adult": "Not that move. The knight goes from g1 to f3."
+   }
+  },
+  {
+   "id": "bishop-task",
+   "type": "move",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "moves": [
+    "f1c4"
+   ],
+   "say": {
+    "kid": "Let's bring the f1 bishop to the diagonal that sees the f7 square.",
+    "adult": "Your task: develop the bishop from f1 to the diagonal that puts pressure on f7."
+   },
+   "onCorrect": {
+    "kid": "Great! The bishop on c4 sees f7.",
+    "adult": "Correct! Bc4 develops and puts pressure on Black's weakest square."
+   },
+   "onWrong": {
+    "kid": "So close. The bishop goes from f1 to c4.",
+    "adult": "Not that move. The right square for the bishop is c4."
+   }
+  },
+  {
+   "id": "castle-task",
+   "type": "move",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "moves": [
+    "e1g1"
+   ],
+   "say": {
+    "kid": "The knight and the bishop are out. Now it's time to castle short, toward the rook on h1.",
+    "adult": "The path is clear. Your task: castle kingside."
+   },
+   "onCorrect": {
+    "kid": "Great move! The king is safe, and the rook joined the game.",
+    "adult": "Correct! Castling protects the king and brings the rook into the game."
+   },
+   "onWrong": {
+    "kid": "Not that one. The king moves two squares toward the rook on h1.",
+    "adult": "Not that move. To castle here, the king goes from e1 to g1."
+   }
+  }
+ ]
+}

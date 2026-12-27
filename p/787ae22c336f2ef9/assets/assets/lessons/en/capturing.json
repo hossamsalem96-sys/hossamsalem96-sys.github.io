@@ -1,0 +1,110 @@
+{
+ "skillId": "capturing",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "How do we capture pieces?",
+  "adult": "Capturing in chess"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "take",
+   "type": "show",
+   "fen": "4k3/8/8/3p4/8/8/8/3RK3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "You capture a piece by moving your piece to its square. The other piece leaves the board, and your piece stands in its place.",
+    "adult": "Capturing: you move your piece to a square where an opponent's piece stands. That piece leaves the board, and your piece takes its place. Here the rook captures the pawn on d5."
+   },
+   "move": "d1d5",
+   "highlights": [
+    "d5"
+   ]
+  },
+  {
+   "id": "own",
+   "type": "show",
+   "fen": "4k3/8/8/8/3P4/8/8/3RK3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "You can't capture a piece of your own color. The white pawn stands in the rook's way.",
+    "adult": "You may not capture a piece of your own color. The white pawn on d4 blocks the rook's way."
+   },
+   "highlights": [
+    "d4"
+   ]
+  },
+  {
+   "id": "same-way",
+   "type": "show",
+   "fen": "4k3/8/8/2p5/4N3/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Most pieces capture the same way they move, except the pawn. Here the knight captures with an L jump.",
+    "adult": "Each piece captures the same way it moves, except the pawn. The knight captures the pawn on c5 with an L jump."
+   },
+   "move": "e4c5"
+  },
+  {
+   "id": "rook-takes",
+   "type": "move",
+   "fen": "4k3/8/8/1n6/8/8/8/1R2K3 w - - 0 1",
+   "moves": [
+    "b1b5"
+   ],
+   "say": {
+    "kid": "Your turn: let's capture the black knight with the rook.",
+    "adult": "Task: capture the knight with the rook."
+   },
+   "onCorrect": {
+    "kid": "Excellent! A clean capture.",
+    "adult": "Correct! You captured along the b file."
+   },
+   "onWrong": {
+    "kid": "The knight is on the rook's own column. Go straight up to it.",
+    "adult": "The knight stands on b5, on the same b file."
+   }
+  },
+  {
+   "id": "bishop-takes",
+   "type": "move",
+   "fen": "4k3/8/5r2/8/8/2B5/8/4K3 w - - 0 1",
+   "moves": [
+    "c3f6"
+   ],
+   "say": {
+    "kid": "Black's rook is on the bishop's slanted line. Let's capture it!",
+    "adult": "Task: capture the rook with the bishop."
+   },
+   "onCorrect": {
+    "kid": "Great! The bishop won a whole rook.",
+    "adult": "Excellent! The diagonal from c3 to f6 was open."
+   },
+   "onWrong": {
+    "kid": "The bishop captures on a slant. Look for the slanted line.",
+    "adult": "The rook is on f6, on the bishop's diagonal."
+   }
+  },
+  {
+   "id": "pawn-takes",
+   "type": "move",
+   "fen": "4k3/8/8/2q1r3/3P4/8/8/6K1 w - - 0 1",
+   "moves": [
+    "d4c5"
+   ],
+   "say": {
+    "kid": "The pawn can capture two pieces. Let's capture the queen!",
+    "adult": "The pawn attacks two pieces. Task: capture the queen."
+   },
+   "onCorrect": {
+    "kid": "Great! A pawn captured a queen.",
+    "adult": "Correct! The queen is worth much more."
+   },
+   "onWrong": {
+    "kid": "The queen is the piece on the left, on the slant in front of the pawn.",
+    "adult": "The queen is on c5, not on e5."
+   }
+  }
+ ]
+}

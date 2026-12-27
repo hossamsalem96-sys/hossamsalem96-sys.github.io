@@ -1,0 +1,137 @@
+{
+ "skillId": "rook-moves",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The rook and straight lines",
+  "adult": "How the rook moves"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "meet",
+   "type": "show",
+   "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "highlights": [
+    "d4"
+   ],
+   "say": {
+    "kid": "This is the rook. It moves in straight lines: forward, back, right and left.",
+    "adult": "The rook moves in a straight line along a file or a rank, as many squares as it likes."
+   }
+  },
+  {
+   "id": "lines",
+   "type": "show",
+   "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "arrows": [
+    [
+     "d4",
+     "d8"
+    ],
+    [
+     "d4",
+     "d1"
+    ],
+    [
+     "d4",
+     "a4"
+    ],
+    [
+     "d4",
+     "h4"
+    ]
+   ],
+   "say": {
+    "kid": "Look at the arrows. The rook can go to any empty square on them.",
+    "adult": "The arrows show all the rook's paths: the whole d file and the whole 4th rank."
+   }
+  },
+  {
+   "id": "slide",
+   "type": "show",
+   "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+   "durationMs": 6000,
+   "move": "d4a4",
+   "say": {
+    "kid": "Watch the rook go to the end of the row in one move.",
+    "adult": "Example: the rook goes from d4 to a4 in one move."
+   }
+  },
+  {
+   "id": "blocked",
+   "type": "show",
+   "fen": "4k3/8/8/8/1P1R4/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "highlights": [
+    "b4"
+   ],
+   "say": {
+    "kid": "But the rook can't jump over pieces. This pawn blocks the way.",
+    "adult": "The rook can't pass over any piece. The pawn on b4 blocks its way to a4."
+   }
+  },
+  {
+   "id": "take-a6",
+   "type": "move",
+   "fen": "4k3/8/p7/8/8/8/8/R3K3 w - - 0 1",
+   "moves": [
+    "a1a6"
+   ],
+   "say": {
+    "kid": "Your turn! The rook can capture the black pawn.",
+    "adult": "Task: capture the black pawn with the rook."
+   },
+   "onCorrect": {
+    "kid": "Great! You captured it in one move.",
+    "adult": "Excellent! You captured along the a file."
+   },
+   "onWrong": {
+    "kid": "Not this one. The pawn is on the rook's own column, so go straight to it.",
+    "adult": "The pawn is on the same a file. The rook reaches it in a straight line."
+   }
+  },
+  {
+   "id": "take-h5",
+   "type": "move",
+   "fen": "4k3/8/8/7p/8/8/8/4K2R w - - 0 1",
+   "moves": [
+    "h1h5"
+   ],
+   "say": {
+    "kid": "One more: where is the pawn? Let's go to it with the rook.",
+    "adult": "Again: capture the pawn with the rook."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The rook's move is clear now.",
+    "adult": "Correct! The h file was open."
+   },
+   "onWrong": {
+    "kid": "Look at the h file. The way to the pawn is fully open.",
+    "adult": "The h file is empty up to the pawn on h5. Move along it."
+   }
+  },
+  {
+   "id": "take-b4",
+   "type": "move",
+   "fen": "4k3/8/8/8/1p4R1/8/8/4K3 w - - 0 1",
+   "moves": [
+    "g4b4"
+   ],
+   "say": {
+    "kid": "Last one: this time the pawn is on the rook's own row.",
+    "adult": "Last task: the target is on the same rank."
+   },
+   "onCorrect": {
+    "kid": "Great! Now you know how the rook moves.",
+    "adult": "Correct! You know the rook's moves on files and ranks."
+   },
+   "onWrong": {
+    "kid": "The rook moves right and left too, and the pawn is on its row.",
+    "adult": "The rook moves along the rank too. The pawn is on the 4th rank, on b4."
+   }
+  }
+ ]
+}

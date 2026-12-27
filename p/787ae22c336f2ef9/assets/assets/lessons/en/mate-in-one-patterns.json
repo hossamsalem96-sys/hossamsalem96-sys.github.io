@@ -1,0 +1,125 @@
+{
+ "skillId": "mate-in-one-patterns",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Famous checkmate shapes",
+  "adult": "The best-known mate-in-one patterns"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "kiss",
+   "type": "show",
+   "fen": "6k1/8/6K1/8/8/8/1Q6/8 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The \"queen kiss\": the queen stands right next to the black king, and the white king protects her. The king can't take her and can't escape.",
+    "adult": "The \"queen kiss\": Qg7#. The king on g6 protects the queen, so the black king can't take her and has no escape."
+   },
+   "move": "b2g7",
+   "highlights": [
+    "g7"
+   ]
+  },
+  {
+   "id": "arabian",
+   "type": "show",
+   "fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The \"Arabian mate\": the rook and the knight work together. The knight protects the rook and covers the g8 square.",
+    "adult": "The Arabian mate: Rh7#. The knight on f6 guards h7 and controls g8."
+   },
+   "move": "a7h7",
+   "highlights": [
+    "h7",
+    "g8"
+   ],
+   "arrows": [
+    [
+     "f6",
+     "h7"
+    ],
+    [
+     "f6",
+     "g8"
+    ]
+   ]
+  },
+  {
+   "id": "smothered",
+   "type": "show",
+   "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The \"smothered mate\": Black's own pieces surround their king. The knight jumps in and gives check, and there is nowhere to run.",
+    "adult": "The smothered mate: Nf7#. The king is boxed in by its own pieces, and the knight check can't be blocked or captured."
+   },
+   "move": "g5f7",
+   "highlights": [
+    "h8"
+   ]
+  },
+  {
+   "id": "kiss-task",
+   "type": "move",
+   "fen": "7k/8/6K1/8/8/8/8/4Q3 w - - 0 1",
+   "moves": [
+    "e1e8"
+   ],
+   "say": {
+    "kid": "Your task: checkmate with the queen, with help from the white king.",
+    "adult": "Your task: checkmate in one move with the queen."
+   },
+   "onCorrect": {
+    "kid": "Great move! Checkmate. The white king covers the squares next to the black king.",
+    "adult": "Correct! Qe8 is checkmate."
+   },
+   "onWrong": {
+    "kid": "Not that one. The checkmate here comes on the last rank.",
+    "adult": "Not that one. The queen gives checkmate on the 8th rank."
+   }
+  },
+  {
+   "id": "arabian-task",
+   "type": "move",
+   "fen": "7k/8/5N2/8/8/8/8/6RK w - - 0 1",
+   "moves": [
+    "g1g8"
+   ],
+   "say": {
+    "kid": "The knight covers some squares. Your task: checkmate with the rook!",
+    "adult": "Your task: checkmate in one move with the rook and knight."
+   },
+   "onCorrect": {
+    "kid": "Well done! The knight protects the rook, so the king can't take it.",
+    "adult": "Correct! Rg8 is checkmate; the knight guards g8 and covers h7."
+   },
+   "onWrong": {
+    "kid": "Not that one. The rook gives check on a square the knight guards.",
+    "adult": "Not that one. You need a rook check where the knight protects the rook."
+   }
+  },
+  {
+   "id": "smothered-task",
+   "type": "move",
+   "fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+   "moves": [
+    "e5f7"
+   ],
+   "say": {
+    "kid": "Black's pieces trap their own king. Your task: checkmate with the knight!",
+    "adult": "Your task: smothered mate in one move."
+   },
+   "onCorrect": {
+    "kid": "Great move! That is a smothered mate.",
+    "adult": "Correct! Nf7 is checkmate."
+   },
+   "onWrong": {
+    "kid": "Not that one. The knight needs a square where it gives check and no black piece can reach it.",
+    "adult": "Not that one. You need a knight check from a square where it can't be captured."
+   }
+  }
+ ]
+}

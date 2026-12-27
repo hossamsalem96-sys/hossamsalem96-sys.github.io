@@ -1,0 +1,109 @@
+{
+ "skillId": "trading-pieces",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Let's trade pieces",
+  "adult": "When is a trade good?"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "equal",
+   "type": "show",
+   "fen": "4k3/8/4p3/3N4/8/8/5PPP/6K1 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The white knight took a black knight, and now the pawn takes it. Each side lost a knight: this is an equal trade.",
+    "adult": "Each side loses a knight, 3 for 3, so this trade is equal."
+   },
+   "move": "e6d5"
+  },
+  {
+   "id": "bad",
+   "type": "show",
+   "fen": "4k3/8/3p4/4n3/8/8/5PPP/4R1K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "If the rook takes the knight, the pawn takes the rook. We give 5 and get 3: a losing trade!",
+    "adult": "After Rxe5+ comes dxe5: White gave a rook (5) and got a knight (3), so White loses in this trade."
+   },
+   "move": "e1e5",
+   "highlights": [
+    "d6"
+   ]
+  },
+  {
+   "id": "ahead",
+   "type": "show",
+   "fen": "3rk3/pp3ppp/8/8/8/8/PPQ2PPP/3R2K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "White has an extra queen. When you are ahead, trading pieces makes the game easier.",
+    "adult": "When you are ahead in material, trading helps: Rxd8+, then Kxd8, and the extra queen matters even more."
+   },
+   "move": "d1d8"
+  },
+  {
+   "id": "trade-knights",
+   "type": "move",
+   "fen": "4k3/8/4p3/3n4/8/2N5/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "c3d5"
+   ],
+   "say": {
+    "kid": "Your turn: let's trade our knight for the black knight!",
+    "adult": "Your task: trade knights on d5."
+   },
+   "onCorrect": {
+    "kid": "Great move! When the pawn takes back, each side has lost a knight. That is an equal trade.",
+    "adult": "Correct: Nxd5, then exd5, is an equal trade."
+   },
+   "onWrong": {
+    "kid": "Not that one. Let's take the black knight with our knight.",
+    "adult": "Not that one. The white knight captures on d5."
+   }
+  },
+  {
+   "id": "right-piece",
+   "type": "move",
+   "fen": "4k3/8/3p4/4n3/8/2B5/8/4R1K1 w - - 0 1",
+   "moves": [
+    "c3e5"
+   ],
+   "say": {
+    "kid": "A pawn protects the black knight. Let's take it with the piece that makes the trade equal.",
+    "adult": "The knight on e5 is protected by the pawn on d6. Your task: capture it in an equal trade."
+   },
+   "onCorrect": {
+    "kid": "Great! We give a bishop and get a knight: 3 for 3.",
+    "adult": "Correct! Bxe5, then dxe5, is an equal trade."
+   },
+   "onWrong": {
+    "kid": "Not that one. The bishop is the right piece, because it is worth 3, like the knight. The rook is worth 5.",
+    "adult": "Not that one. Rxe5+ loses a rook for a knight; the equal trade is Bxe5."
+   }
+  },
+  {
+   "id": "take-back",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/5b2/5PPP/3Q2K1 w - - 0 1",
+   "moves": [
+    "d1f3",
+    "g2f3"
+   ],
+   "say": {
+    "kid": "The black bishop just took our knight. Let's finish the trade and take it!",
+    "adult": "Black just captured our knight on f3. Your task: complete the trade."
+   },
+   "onCorrect": {
+    "kid": "Great move! We took the bishop, so the trade is equal.",
+    "adult": "Correct! You won the piece back."
+   },
+   "onWrong": {
+    "kid": "Not that one. Let's take the bishop on f3.",
+    "adult": "Not that one. Capture on f3 with the queen or the pawn."
+   }
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "skillId": "fork",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The fork: attacking two pieces at once",
+  "adult": "The fork and how to find it"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "knight-fork",
+   "type": "show",
+   "fen": "r3k3/8/8/1N6/8/8/5PPP/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A fork is one piece attacking two pieces. Here the knight gives check and attacks the rook at the same time!",
+    "adult": "Nc7+ is a fork on the king and the rook: the king moves away, then the knight takes the rook on a8."
+   },
+   "move": "b5c7",
+   "arrows": [
+    [
+     "c7",
+     "e8"
+    ],
+    [
+     "c7",
+     "a8"
+    ]
+   ]
+  },
+  {
+   "id": "pawn-fork",
+   "type": "show",
+   "fen": "6k1/5ppp/8/3n1b2/8/3PP3/6PP/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Even a pawn can make a fork! It attacks the knight and the bishop together, and Black will lose one of them.",
+    "adult": "e4 is a pawn fork on d5 and f5, and the pawn on d3 protects it."
+   },
+   "move": "e3e4"
+  },
+  {
+   "id": "look",
+   "type": "show",
+   "fen": "6k1/3q1p1p/8/8/4N3/8/5PPP/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "To find a fork, look at the squares the knight can reach. Find a square where it attacks two important pieces.",
+    "adult": "Check every square the knight can reach, and look for one where it attacks two valuable pieces, especially the king and the queen."
+   },
+   "highlights": [
+    "c3",
+    "c5",
+    "d2",
+    "d6",
+    "f6",
+    "g3",
+    "g5"
+   ]
+  },
+  {
+   "id": "royal-fork",
+   "type": "move",
+   "fen": "6k1/3q1p1p/8/8/4N3/8/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "e4f6"
+   ],
+   "say": {
+    "kid": "Let's make a knight fork on the king and the queen!",
+    "adult": "Your task: a knight fork on the king and the queen."
+   },
+   "onCorrect": {
+    "kid": "Great move! It's check, and after the king moves, the knight takes the queen.",
+    "adult": "Correct! Nf6+, then Nxd7, wins the queen."
+   },
+   "onWrong": {
+    "kid": "Not that one. Find a square where the knight sees the king and the queen together.",
+    "adult": "Not that one. Look at the f6 square."
+   }
+  },
+  {
+   "id": "queen-rook",
+   "type": "move",
+   "fen": "6k1/5ppp/8/1q3r2/8/8/4NPPP/5RK1 w - - 0 1",
+   "moves": [
+    "e2d4"
+   ],
+   "say": {
+    "kid": "The knight can attack the queen and the rook together. Where?",
+    "adult": "Your task: a knight fork on the queen and the rook."
+   },
+   "onCorrect": {
+    "kid": "Great! The knight attacks the queen and the rook at the same time.",
+    "adult": "Correct! Nd4 forks b5 and f5."
+   },
+   "onWrong": {
+    "kid": "Not that one. Find a square where the knight reaches the queen and the rook together.",
+    "adult": "Not that one. From one square on the 4th rank, the knight reaches both b5 and f5."
+   }
+  },
+  {
+   "id": "pawn-task",
+   "type": "move",
+   "fen": "6k1/5ppp/8/2n1b3/8/3PP3/6PP/6K1 w - - 0 1",
+   "moves": [
+    "d3d4"
+   ],
+   "say": {
+    "kid": "Let's make a pawn fork on the knight and the bishop!",
+    "adult": "Your task: fork both pieces with a pawn."
+   },
+   "onCorrect": {
+    "kid": "Great! The pawn attacks both, and it is protected too.",
+    "adult": "Correct! d4, and the pawn is protected by the pawn on e3."
+   },
+   "onWrong": {
+    "kid": "Not that one. Find a square where a pawn attacks the knight and the bishop together.",
+    "adult": "Not that one. The pawn needs to reach d4."
+   }
+  }
+ ]
+}

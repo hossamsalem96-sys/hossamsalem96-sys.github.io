@@ -1,0 +1,126 @@
+{
+ "skillId": "simple-plans",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "An easy plan to follow",
+  "adult": "Easy ideas and plans for the middlegame"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "worst-piece",
+   "type": "show",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/6KN w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Not sure what to play? Find your worst piece and make it better. The knight in the corner is far from the action, so let's bring it out.",
+    "adult": "An easy plan: improve your worst piece. The knight on h1 comes back into play through g3, and from there it heads to f5."
+   },
+   "move": "h1g3",
+   "arrows": [
+    [
+     "g3",
+     "f5"
+    ]
+   ]
+  },
+  {
+   "id": "open-file",
+   "type": "show",
+   "fen": "6k1/ppp2ppp/8/8/8/8/PPP2PPP/R5K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A file with no pawns on it is called an \"open file\". On it, the rook can move freely all the way to the other side of the board.",
+    "adult": "Rooks belong on open files: Rd1. The next target is the 7th rank."
+   },
+   "move": "a1d1",
+   "highlights": [
+    "d1",
+    "d8"
+   ]
+  },
+  {
+   "id": "weak-pawn",
+   "type": "show",
+   "fen": "6k1/pp3ppp/8/3p4/8/8/PP3PPP/3R2K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A pawn with no pawn next to it to protect it is an easy target. Attack it with more than one piece.",
+    "adult": "Target the weak pawn: d5 is an \"isolated\" pawn. Attack it with more pieces than defend it."
+   },
+   "highlights": [
+    "d5"
+   ],
+   "arrows": [
+    [
+     "d1",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "id": "rook-open",
+   "type": "move",
+   "fen": "6k1/pp3ppp/2p5/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
+   "moves": [
+    "a1d1",
+    "a1e1"
+   ],
+   "say": {
+    "kid": "Your task: put the rook on an open file!",
+    "adult": "Your task: move the rook to an open file."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now the rook is working.",
+    "adult": "Correct! That file has no pawns on it."
+   },
+   "onWrong": {
+    "kid": "Not that one. Look for a file with no pawns at all.",
+    "adult": "Not that one. You need a file with no pawns."
+   }
+  },
+  {
+   "id": "knight-out",
+   "type": "move",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/N5K1 w - - 0 1",
+   "moves": [
+    "a1b3",
+    "a1c2"
+   ],
+   "say": {
+    "kid": "A knight in the corner does nothing. Let's move it to a better square!",
+    "adult": "Your task: improve the knight in the corner."
+   },
+   "onCorrect": {
+    "kid": "Well done! The knight is closer to the center now.",
+    "adult": "Correct! The knight is back in play."
+   },
+   "onWrong": {
+    "kid": "Not that one. The piece that needs a move is the knight in the corner.",
+    "adult": "Not that one. The worst piece here is the knight on a1."
+   }
+  },
+  {
+   "id": "hit-weak",
+   "type": "move",
+   "fen": "3r2k1/5ppp/8/3p4/8/8/4NPPP/3R2K1 w - - 0 1",
+   "moves": [
+    "e2c3",
+    "e2f4"
+   ],
+   "say": {
+    "kid": "The pawn on d5 is weak. Add a piece that attacks it, where it can't be taken.",
+    "adult": "Your task: add a safe attacker on d5."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now two pieces attack the pawn.",
+    "adult": "Correct! d5 now has two attackers."
+   },
+   "onWrong": {
+    "kid": "Not that one. The knight can jump to a square where it attacks d5.",
+    "adult": "Not that one. The knight is the extra attacker on d5."
+   }
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "skillId": "queen-moves",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The queen is the strongest piece",
+  "adult": "How the queen moves"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "meet",
+   "type": "show",
+   "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "This is the queen, the strongest piece on your team!",
+    "adult": "The queen is the strongest piece. It combines the rook's move and the bishop's move."
+   },
+   "highlights": [
+    "d4"
+   ]
+  },
+  {
+   "id": "straight",
+   "type": "show",
+   "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "The queen moves in straight lines, like the rook...",
+    "adult": "It moves along files and ranks, like the rook..."
+   },
+   "arrows": [
+    [
+     "d4",
+     "d7"
+    ],
+    [
+     "d4",
+     "d1"
+    ],
+    [
+     "d4",
+     "a4"
+    ],
+    [
+     "d4",
+     "h4"
+    ]
+   ]
+  },
+  {
+   "id": "diagonal",
+   "type": "show",
+   "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "...and it also moves on a slant, like the bishop.",
+    "adult": "...and it also moves along diagonals, like the bishop."
+   },
+   "arrows": [
+    [
+     "d4",
+     "a1"
+    ],
+    [
+     "d4",
+     "h8"
+    ],
+    [
+     "d4",
+     "a7"
+    ],
+    [
+     "d4",
+     "g1"
+    ]
+   ]
+  },
+  {
+   "id": "slide",
+   "type": "show",
+   "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+   "durationMs": 6000,
+   "say": {
+    "kid": "Watch the queen reach the edge of the board on a slant in one move.",
+    "adult": "Example: the queen goes from d4 to a7 along the diagonal."
+   },
+   "move": "d4a7"
+  },
+  {
+   "id": "take-b4",
+   "type": "move",
+   "fen": "4k3/8/8/8/1p6/8/8/1Q2K3 w - - 0 1",
+   "moves": [
+    "b1b4"
+   ],
+   "say": {
+    "kid": "Your turn! The queen can capture the pawn.",
+    "adult": "Task: capture the pawn with the queen."
+   },
+   "onCorrect": {
+    "kid": "Great! The queen moved straight, like a rook.",
+    "adult": "Correct! You captured along the b file."
+   },
+   "onWrong": {
+    "kid": "The pawn is on the queen's own column. Go straight to it.",
+    "adult": "The pawn on b4 is on the same b file."
+   }
+  },
+  {
+   "id": "take-g5",
+   "type": "move",
+   "fen": "4k3/8/8/6p1/8/8/8/2Q1K3 w - - 0 1",
+   "moves": [
+    "c1g5"
+   ],
+   "say": {
+    "kid": "This time the pawn is on a slanted line.",
+    "adult": "Again: the target is on a diagonal."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The queen moves on a slant too.",
+    "adult": "Correct! The queen moved along the c1–g5 diagonal."
+   },
+   "onWrong": {
+    "kid": "Look for the slanted line that starts at the queen.",
+    "adult": "The target is on a diagonal, not on a file or a rank."
+   }
+  },
+  {
+   "id": "take-h2",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/8/2Q4p/4K3 w - - 0 1",
+   "moves": [
+    "c2h2"
+   ],
+   "say": {
+    "kid": "Last one: the pawn is on the queen's own row.",
+    "adult": "Last task: the target is on the 2nd rank."
+   },
+   "onCorrect": {
+    "kid": "Great! Now you know how the queen moves.",
+    "adult": "Correct! Now the queen's moves in every direction are clear."
+   },
+   "onWrong": {
+    "kid": "The queen moves right along the row until it reaches the pawn.",
+    "adult": "Move along the 2nd rank to the square h2."
+   }
+  }
+ ]
+}

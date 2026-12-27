@@ -1,6 +1,6 @@
 # Chess app settings
 
-This repository holds only the app's remote switch file, served by GitHub Pages. It has no app code and no personal data.
+This repository holds the app's remote switch file, the Play by Message page and one unlisted test copy of the web app (`p/`), served by GitHub Pages. It has no source code and no personal data.
 
 ## config/v1.json
 
@@ -16,3 +16,7 @@ Change a value only with the owner's approval.
 ## m/
 
 The page that a Play by Message link opens: `https://hossamsalem96-sys.github.io/m/#<moves>`. The moves sit after `#`, so the browser never sends them to GitHub. The page tries to open the app and, if the app isn't installed, shows the store buttons (or "Coming soon" until the app is in the stores). It makes no outside requests. GitHub Pages, as the host, keeps the usual web-server logs (visitor IP address and browser).
+
+## p/
+
+An unlisted test copy of the web app for the owner's own checks on real phones (approved by the owner on 27 Dec 2026, step H1). It sits under a random folder name, tells search engines not to list it, and is not linked from anywhere. Anyone who has the exact address can open it. Accounts, payments and online play are switched off in it. It is replaced, never kept as a release.

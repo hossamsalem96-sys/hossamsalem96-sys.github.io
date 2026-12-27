@@ -1,0 +1,121 @@
+{
+ "skillId": "escaping-check",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "How do you get out of check?",
+  "adult": "Three ways out of check"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "three",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/8/r3K3 w - - 0 1",
+   "durationMs": 8000,
+   "say": {
+    "kid": "The white king is in check! There are 3 ways out: run away, capture the attacker, or block the way.",
+    "adult": "The white king is in check from the rook on a1. There are three ways out: move away, capture the attacker, or put a piece in the way."
+   },
+   "highlights": [
+    "a1",
+    "e1"
+   ]
+  },
+  {
+   "id": "run",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/8/r3K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Way one: the king moves to a safe square.",
+    "adult": "Way one: move away. Put the king on a square that no piece attacks, like e2."
+   },
+   "move": "e1e2"
+  },
+  {
+   "id": "capture",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/1N6/8/r3K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Way two: capture the piece that gives check.",
+    "adult": "Way two: capture the attacker. Here the knight captures the rook on a1."
+   },
+   "move": "b3a1"
+  },
+  {
+   "id": "block",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/2B5/r3K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Way three: put a piece between the king and the danger.",
+    "adult": "Way three: block. The bishop goes to d1, between the rook and the king."
+   },
+   "move": "c2d1"
+  },
+  {
+   "id": "escape",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/8/8/r3K3 w - - 0 1",
+   "moves": [
+    "e1e2",
+    "e1d2",
+    "e1f2"
+   ],
+   "say": {
+    "kid": "Let's move the king to a safe square!",
+    "adult": "Task: get out of check by moving the king."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The king is safe.",
+    "adult": "Correct! The king is now on a safe square."
+   },
+   "onWrong": {
+    "kid": "That square is still attacked by the rook. Let's go up.",
+    "adult": "The rook attacks the whole 1st rank."
+   }
+  },
+  {
+   "id": "take-queen",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/8/3q4/4K3 w - - 0 1",
+   "moves": [
+    "e1d2"
+   ],
+   "say": {
+    "kid": "The black queen gives check, and no piece defends it. Let's capture it with the king!",
+    "adult": "Task: get out of check by capturing the queen."
+   },
+   "onCorrect": {
+    "kid": "Great! You captured the queen, and the check is over.",
+    "adult": "Excellent! The queen was not defended."
+   },
+   "onWrong": {
+    "kid": "The queen is right next to the king, on the slant. Let's capture it.",
+    "adult": "The queen is on d2, and the king can capture it."
+   }
+  },
+  {
+   "id": "block-knight",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/4N3/8/r3K3 w - - 0 1",
+   "moves": [
+    "e3d1"
+   ],
+   "say": {
+    "kid": "Let's block the way with the knight!",
+    "adult": "Task: block the check with the knight."
+   },
+   "onCorrect": {
+    "kid": "Great! The knight is now a shield for the king.",
+    "adult": "Correct! The knight on d1 cuts the rook's line."
+   },
+   "onWrong": {
+    "kid": "The knight goes to row 1, between the rook and the king.",
+    "adult": "Put the knight on a square between a1 and e1."
+   }
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "skillId": "checkmate",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "What is checkmate?",
+  "adult": "Checkmate: the end of the game"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "what",
+   "type": "show",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Checkmate: the king is in check and has no way out. Whoever gives checkmate wins!",
+    "adult": "Checkmate: the king is in check and no move can save it. It can't move away, the attacker can't be captured, and the check can't be blocked. Then the game is over."
+   },
+   "move": "a1a8",
+   "highlights": [
+    "g8"
+   ]
+  },
+  {
+   "id": "just-check",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/7P/R5K1 w - - 0 1",
+   "durationMs": 8000,
+   "say": {
+    "kid": "Here the rook gave check, but the king can run to these squares. So this is only check, not checkmate.",
+    "adult": "This is only check: the king has escape squares on the 7th rank, so the game goes on."
+   },
+   "move": "a1a8",
+   "highlights": [
+    "d7",
+    "e7",
+    "f7"
+   ]
+  },
+  {
+   "id": "three-questions",
+   "type": "show",
+   "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1",
+   "durationMs": 10000,
+   "say": {
+    "kid": "Before you say checkmate, ask 3 questions: Can the king run? Can the attacker be captured? Can the check be blocked? If all three answers are no, it is checkmate!",
+    "adult": "Ask three questions before you decide: Does the king have an escape square? Can the checking piece be captured? Can its line be blocked? If all three answers are no, it is checkmate."
+   },
+   "move": "h2h8",
+   "highlights": [
+    "a8"
+   ]
+  },
+  {
+   "id": "rook-mate",
+   "type": "move",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "d1d8"
+   ],
+   "say": {
+    "kid": "Your turn: checkmate with the rook.",
+    "adult": "Task: checkmate in one move with the rook."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The black king's own pawns block its way, so this is checkmate!",
+    "adult": "Correct! Black's own pawns are what trap their king."
+   },
+   "onWrong": {
+    "kid": "Not checkmate yet. Look at the king's row.",
+    "adult": "Not this one. The king is trapped behind its pawns, so attack it on the 8th rank."
+   }
+  },
+  {
+   "id": "queen-mate",
+   "type": "move",
+   "fen": "7k/8/6K1/8/8/8/8/4Q3 w - - 0 1",
+   "moves": [
+    "e1e8"
+   ],
+   "say": {
+    "kid": "Checkmate with the queen, with help from the white king.",
+    "adult": "Task: checkmate with the queen, with help from the white king."
+   },
+   "onCorrect": {
+    "kid": "Great! The queen and king make a strong team.",
+    "adult": "Excellent! The white king covers the squares the queen can't reach."
+   },
+   "onWrong": {
+    "kid": "The black king still has a way out. Look for a check that closes every square.",
+    "adult": "There is still an escape square. You need a check that covers every square."
+   }
+  },
+  {
+   "id": "rook-king-mate",
+   "type": "move",
+   "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+   "moves": [
+    "h1h8"
+   ],
+   "say": {
+    "kid": "Last one: checkmate with the rook and the king together.",
+    "adult": "Last task: checkmate with the rook, with help from the king."
+   },
+   "onCorrect": {
+    "kid": "Great! The black king has no square left.",
+    "adult": "Correct! The white king covers a7 and b7, and the rook covers the 8th rank."
+   },
+   "onWrong": {
+    "kid": "Almost! The black king is in the corner. Attack it along its row.",
+    "adult": "The king is on a8. Attack it on the 8th rank, and the white king closes the rest."
+   }
+  }
+ ]
+}

@@ -1,0 +1,518 @@
+{
+ "dialect": "ar",
+ "version": 1,
+ "note": "Plain Arabic library (T26b, 25 Dec 2026). Starter library (13 Dec 2026); expanded in the coach-content week. {better} = the better move, said in words by moveWords (square kept left to right); in 'why' lines {piece} = piece name from pieceNames, {square} = square like e4.",
+ "lines": [
+  {
+   "id": "ar.kid.best.1",
+   "audience": "kid",
+   "quality": "best",
+   "text": "نقلة ممتازة! هذه أفضل نقلة."
+  },
+  {
+   "id": "ar.kid.best.2",
+   "audience": "kid",
+   "quality": "best",
+   "text": "رائع! نقلة قوية جدًا."
+  },
+  {
+   "id": "ar.kid.best.3",
+   "audience": "kid",
+   "quality": "best",
+   "text": "لا توجد نقلة أفضل من هذه."
+  },
+  {
+   "id": "ar.kid.good.1",
+   "audience": "kid",
+   "quality": "good",
+   "text": "نقلة جيدة، لنواصل هكذا."
+  },
+  {
+   "id": "ar.kid.good.2",
+   "audience": "kid",
+   "quality": "good",
+   "text": "جميل، نقلة موفقة."
+  },
+  {
+   "id": "ar.kid.good.3",
+   "audience": "kid",
+   "quality": "good",
+   "text": "جيد! تفكير سليم."
+  },
+  {
+   "id": "ar.kid.inaccuracy.1",
+   "audience": "kid",
+   "quality": "inaccuracy",
+   "text": "ليست سيئة، لكن {better} كانت أفضل قليلًا."
+  },
+  {
+   "id": "ar.kid.inaccuracy.2",
+   "audience": "kid",
+   "quality": "inaccuracy",
+   "text": "جيدة، ولنفكّر لاحقًا في {better}."
+  },
+  {
+   "id": "ar.kid.inaccuracy.3",
+   "audience": "kid",
+   "quality": "inaccuracy",
+   "text": "قريبة جدًا! {better} كانت أفضل بقليل."
+  },
+  {
+   "id": "ar.kid.mistake.1",
+   "audience": "kid",
+   "quality": "mistake",
+   "text": "أوه! {better} كانت أفضل. لننظر إلى القطع المهددة."
+  },
+  {
+   "id": "ar.kid.mistake.2",
+   "audience": "kid",
+   "quality": "mistake",
+   "text": "لا بأس، كلنا نخطئ. {better} كانت أقوى."
+  },
+  {
+   "id": "ar.kid.mistake.3",
+   "audience": "kid",
+   "quality": "mistake",
+   "text": "مهلًا! {better} كانت ستكون أفضل."
+  },
+  {
+   "id": "ar.kid.blunder.1",
+   "audience": "kid",
+   "quality": "blunder",
+   "text": "لا بأس! ضاع شيء مهم. {better} كانت أفضل بكثير."
+  },
+  {
+   "id": "ar.kid.blunder.2",
+   "audience": "kid",
+   "quality": "blunder",
+   "text": "لا عليك، التأني قبل اللعب يساعد كثيرًا. كانت هناك {better}."
+  },
+  {
+   "id": "ar.kid.blunder.3",
+   "audience": "kid",
+   "quality": "blunder",
+   "text": "أوه! كلّفت هذه النقلة الكثير. {better} كانت الحل."
+  },
+  {
+   "id": "ar.kid.missedMate.1",
+   "audience": "kid",
+   "quality": "missedMate",
+   "text": "كان لديك كش مات! لنجرّب {better}."
+  },
+  {
+   "id": "ar.kid.missedMate.2",
+   "audience": "kid",
+   "quality": "missedMate",
+   "text": "فاتتك فرصة للفوز فورًا بـ {better}."
+  },
+  {
+   "id": "ar.kid.missedMate.3",
+   "audience": "kid",
+   "quality": "missedMate",
+   "text": "لنعد النظر… {better} كانت كش مات!"
+  },
+  {
+   "id": "ar.kid.mate.1",
+   "audience": "kid",
+   "quality": "mate",
+   "text": "كش مات! نقلة رائعة!"
+  },
+  {
+   "id": "ar.kid.mate.2",
+   "audience": "kid",
+   "quality": "mate",
+   "text": "فوز رائع! مبارك لك."
+  },
+  {
+   "id": "ar.kid.mate.3",
+   "audience": "kid",
+   "quality": "mate",
+   "text": "كش مات! نهاية قوية للعبة."
+  },
+  {
+   "id": "ar.adult.best.1",
+   "audience": "adult",
+   "quality": "best",
+   "text": "ممتاز، هذه هي النقلة الأفضل."
+  },
+  {
+   "id": "ar.adult.best.2",
+   "audience": "adult",
+   "quality": "best",
+   "text": "نقلة دقيقة جدًا."
+  },
+  {
+   "id": "ar.adult.best.3",
+   "audience": "adult",
+   "quality": "best",
+   "text": "نقلة صحيحة تمامًا، ولا بديل أفضل منها."
+  },
+  {
+   "id": "ar.adult.good.1",
+   "audience": "adult",
+   "quality": "good",
+   "text": "نقلة جيدة."
+  },
+  {
+   "id": "ar.adult.good.2",
+   "audience": "adult",
+   "quality": "good",
+   "text": "اختيار سليم وهادئ."
+  },
+  {
+   "id": "ar.adult.good.3",
+   "audience": "adult",
+   "quality": "good",
+   "text": "جميل، نقلة معقولة."
+  },
+  {
+   "id": "ar.adult.inaccuracy.1",
+   "audience": "adult",
+   "quality": "inaccuracy",
+   "text": "مقبولة، لكن {better} كانت أدق قليلًا."
+  },
+  {
+   "id": "ar.adult.inaccuracy.2",
+   "audience": "adult",
+   "quality": "inaccuracy",
+   "text": "هناك نقلة أفضل: {better}."
+  },
+  {
+   "id": "ar.adult.inaccuracy.3",
+   "audience": "adult",
+   "quality": "inaccuracy",
+   "text": "ليست سيئة، لكن {better} أقوى قليلًا."
+  },
+  {
+   "id": "ar.adult.mistake.1",
+   "audience": "adult",
+   "quality": "mistake",
+   "text": "خطأ: {better} كانت أفضل بوضوح هنا."
+  },
+  {
+   "id": "ar.adult.mistake.2",
+   "audience": "adult",
+   "quality": "mistake",
+   "text": "هذه النقلة تضيّع شيئًا من وضعك، والأفضل كان {better}."
+  },
+  {
+   "id": "ar.adult.mistake.3",
+   "audience": "adult",
+   "quality": "mistake",
+   "text": "لنراقب التهديدات؛ {better} كانت أصح."
+  },
+  {
+   "id": "ar.adult.blunder.1",
+   "audience": "adult",
+   "quality": "blunder",
+   "text": "خطأ كبير، ويحدث للجميع. {better} كانت لازمة."
+  },
+  {
+   "id": "ar.adult.blunder.2",
+   "audience": "adult",
+   "quality": "blunder",
+   "text": "كلّفت هذه النقلة الكثير؛ كان المطلوب {better}."
+  },
+  {
+   "id": "ar.adult.blunder.3",
+   "audience": "adult",
+   "quality": "blunder",
+   "text": "نقلة مكلفة. الصحيح كان {better}."
+  },
+  {
+   "id": "ar.adult.missedMate.1",
+   "audience": "adult",
+   "quality": "missedMate",
+   "text": "كان هناك كش مات بـ {better} هنا."
+  },
+  {
+   "id": "ar.adult.missedMate.2",
+   "audience": "adult",
+   "quality": "missedMate",
+   "text": "فاتتك نقلة كش مات: {better}."
+  },
+  {
+   "id": "ar.adult.missedMate.3",
+   "audience": "adult",
+   "quality": "missedMate",
+   "text": "{better} كانت تحسم المباراة فورًا."
+  },
+  {
+   "id": "ar.adult.mate.1",
+   "audience": "adult",
+   "quality": "mate",
+   "text": "كش مات. مباراة ممتازة."
+  },
+  {
+   "id": "ar.adult.mate.2",
+   "audience": "adult",
+   "quality": "mate",
+   "text": "كش مات! تنفيذ نظيف."
+  },
+  {
+   "id": "ar.adult.mate.3",
+   "audience": "adult",
+   "quality": "mate",
+   "text": "فوز بكش مات. أداء رائع."
+  }
+ ],
+ "pieceNames": {
+  "pawn": "الجندي",
+  "knight": "الحصان",
+  "bishop": "الفيل",
+  "rook": "القلعة",
+  "queen": "الوزير",
+  "king": "الملك"
+ },
+ "why": [
+  {
+   "id": "ar.kid.why.allowsMate.1",
+   "audience": "kid",
+   "motif": "allowsMate",
+   "text": "مهلًا، الآن يمكن للخصم تنفيذ كش مات!"
+  },
+  {
+   "id": "ar.kid.why.allowsMate.2",
+   "audience": "kid",
+   "motif": "allowsMate",
+   "text": "الآن يوجد كش مات عليك في نقلة واحدة."
+  },
+  {
+   "id": "ar.kid.why.hangsPiece.1",
+   "audience": "kid",
+   "motif": "hangsPiece",
+   "text": "{piece} في {square} بلا حماية."
+  },
+  {
+   "id": "ar.kid.why.hangsPiece.2",
+   "audience": "kid",
+   "motif": "hangsPiece",
+   "text": "{piece} في {square} بلا دفاع، والخصم قادر على أخذ هذه القطعة."
+  },
+  {
+   "id": "ar.kid.why.missedCapture.1",
+   "audience": "kid",
+   "motif": "missedCapture",
+   "text": "كان من الممكن أخذ {piece} في {square}."
+  },
+  {
+   "id": "ar.kid.why.missedCapture.2",
+   "audience": "kid",
+   "motif": "missedCapture",
+   "text": "كانت فرصة أخذ {piece} في {square} متاحة مجانًا."
+  },
+  {
+   "id": "ar.adult.why.allowsMate.1",
+   "audience": "adult",
+   "motif": "allowsMate",
+   "text": "هذه النقلة تسمح بكش مات في نقلة واحدة."
+  },
+  {
+   "id": "ar.adult.why.allowsMate.2",
+   "audience": "adult",
+   "motif": "allowsMate",
+   "text": "الآن لدى الخصم كش مات مباشر."
+  },
+  {
+   "id": "ar.adult.why.hangsPiece.1",
+   "audience": "adult",
+   "motif": "hangsPiece",
+   "text": "{piece} في {square} قطعة معلّقة."
+  },
+  {
+   "id": "ar.adult.why.hangsPiece.2",
+   "audience": "adult",
+   "motif": "hangsPiece",
+   "text": "حماية {piece} في {square} غير كافية."
+  },
+  {
+   "id": "ar.adult.why.missedCapture.1",
+   "audience": "adult",
+   "motif": "missedCapture",
+   "text": "كان هناك أخذ مجاني هنا: {piece} في {square}."
+  },
+  {
+   "id": "ar.adult.why.missedCapture.2",
+   "audience": "adult",
+   "motif": "missedCapture",
+   "text": "فاتتك فرصة لكسب {piece} في {square}."
+  }
+ ],
+ "reexplain": [
+  {
+   "id": "ar.kid.reexplain.general.simpler",
+   "audience": "kid",
+   "topic": "general",
+   "stage": "simpler",
+   "text": "المقصود: توجد نقلة أفضل هنا، وهي {better}."
+  },
+  {
+   "id": "ar.kid.reexplain.general.example",
+   "audience": "kid",
+   "topic": "general",
+   "stage": "example",
+   "text": "لنتخيّل {better} على الرقعة، ولنرَ ماذا تفعل."
+  },
+  {
+   "id": "ar.kid.reexplain.general.rationale",
+   "audience": "kid",
+   "topic": "general",
+   "stage": "rationale",
+   "text": "القاعدة: قبل اللعب، نبحث عن أفضل نقلة لا عن أول نقلة."
+  },
+  {
+   "id": "ar.kid.reexplain.allowsMate.simpler",
+   "audience": "kid",
+   "topic": "allowsMate",
+   "stage": "simpler",
+   "text": "المقصود: يستطيع الخصم الفوز في نقلة واحدة."
+  },
+  {
+   "id": "ar.kid.reexplain.allowsMate.example",
+   "audience": "kid",
+   "topic": "allowsMate",
+   "stage": "example",
+   "text": "لننظر إلى ملكك: أي قطعة تصل إليه في نقلة واحدة؟ {better} كانت تمنع ذلك."
+  },
+  {
+   "id": "ar.kid.reexplain.allowsMate.rationale",
+   "audience": "kid",
+   "topic": "allowsMate",
+   "stage": "rationale",
+   "text": "القاعدة: بعد كل نقلة، نتأكد أن الملك في أمان."
+  },
+  {
+   "id": "ar.kid.reexplain.hangsPiece.simpler",
+   "audience": "kid",
+   "topic": "hangsPiece",
+   "stage": "simpler",
+   "text": "المقصود: لا أحد يحمي {piece}، والخصم يأخذ هذه القطعة مجانًا."
+  },
+  {
+   "id": "ar.kid.reexplain.hangsPiece.example",
+   "audience": "kid",
+   "topic": "hangsPiece",
+   "stage": "example",
+   "text": "لننظر إلى {square}: من يهاجم هذا المربع ومن يدافع عنه؟"
+  },
+  {
+   "id": "ar.kid.reexplain.hangsPiece.rationale",
+   "audience": "kid",
+   "topic": "hangsPiece",
+   "stage": "rationale",
+   "text": "القاعدة: لا نترك أي قطعة بلا حماية."
+  },
+  {
+   "id": "ar.kid.reexplain.missedCapture.simpler",
+   "audience": "kid",
+   "topic": "missedCapture",
+   "stage": "simpler",
+   "text": "المقصود: كانت هناك فرصة لأخذ {piece} في {square} مجانًا."
+  },
+  {
+   "id": "ar.kid.reexplain.missedCapture.example",
+   "audience": "kid",
+   "topic": "missedCapture",
+   "stage": "example",
+   "text": "لنرَ {better}: يتم أخذ {piece} وتبقى قطعتك في أمان."
+  },
+  {
+   "id": "ar.kid.reexplain.missedCapture.rationale",
+   "audience": "kid",
+   "topic": "missedCapture",
+   "stage": "rationale",
+   "text": "القاعدة: في كل دور، نبحث عن قطع الخصم غير المحمية."
+  },
+  {
+   "id": "ar.adult.reexplain.general.simpler",
+   "audience": "adult",
+   "topic": "general",
+   "stage": "simpler",
+   "text": "باختصار: {better} كانت تحافظ على الوضع بشكل أفضل."
+  },
+  {
+   "id": "ar.adult.reexplain.general.example",
+   "audience": "adult",
+   "topic": "general",
+   "stage": "example",
+   "text": "لنقارن بعد {better}: القطع أكثر نشاطًا والمخاطر أقل بكثير."
+  },
+  {
+   "id": "ar.adult.reexplain.general.rationale",
+   "audience": "adult",
+   "topic": "general",
+   "stage": "rationale",
+   "text": "المبدأ: اختيار النقلة التي تحسّن أضعف قطعة لديك أو تقلل التهديدات."
+  },
+  {
+   "id": "ar.adult.reexplain.allowsMate.simpler",
+   "audience": "adult",
+   "topic": "allowsMate",
+   "stage": "simpler",
+   "text": "باختصار: أصبح الملك مكشوفًا أمام كش مات مباشر."
+  },
+  {
+   "id": "ar.adult.reexplain.allowsMate.example",
+   "audience": "adult",
+   "topic": "allowsMate",
+   "stage": "example",
+   "text": "لننظر إلى خطوط الهجوم على الملك؛ {better} كانت تغلقها."
+  },
+  {
+   "id": "ar.adult.reexplain.allowsMate.rationale",
+   "audience": "adult",
+   "topic": "allowsMate",
+   "stage": "rationale",
+   "text": "المبدأ: أمان الملك أولًا، قبل أي مكسب آخر."
+  },
+  {
+   "id": "ar.adult.reexplain.hangsPiece.simpler",
+   "audience": "adult",
+   "topic": "hangsPiece",
+   "stage": "simpler",
+   "text": "باختصار: دفاع {piece} في {square} غير كافٍ."
+  },
+  {
+   "id": "ar.adult.reexplain.hangsPiece.example",
+   "audience": "adult",
+   "topic": "hangsPiece",
+   "stage": "example",
+   "text": "عند عدّ المهاجمين والمدافعين على {square}، تظهر أفضلية الخصم."
+  },
+  {
+   "id": "ar.adult.reexplain.hangsPiece.rationale",
+   "audience": "adult",
+   "topic": "hangsPiece",
+   "stage": "rationale",
+   "text": "المبدأ: يجب أن يساوي دفاع كل قطعة الهجوم عليها على الأقل."
+  },
+  {
+   "id": "ar.adult.reexplain.missedCapture.simpler",
+   "audience": "adult",
+   "topic": "missedCapture",
+   "stage": "simpler",
+   "text": "باختصار: كان أخذ {piece} في {square} متاحًا لك."
+  },
+  {
+   "id": "ar.adult.reexplain.missedCapture.example",
+   "audience": "adult",
+   "topic": "missedCapture",
+   "stage": "example",
+   "text": "بعد {better} يتحقق كسب مادي دون أي خسارة."
+  },
+  {
+   "id": "ar.adult.reexplain.missedCapture.rationale",
+   "audience": "adult",
+   "topic": "missedCapture",
+   "stage": "rationale",
+   "text": "المبدأ: مراجعة الأخذ المتاح دائمًا قبل النقلة الهادئة."
+  }
+ ],
+ "moveWords": {
+  "move": "نقلة {piece} إلى {square}",
+  "check": "{move} مع كش",
+  "castleShort": "نقلة التبييت القصير",
+  "castleLong": "نقلة التبييت الطويل",
+  "promotion": "{move} مع الترقية إلى {piece}"
+ }
+}

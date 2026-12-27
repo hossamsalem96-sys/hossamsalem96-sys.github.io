@@ -1,0 +1,135 @@
+{
+ "skillId": "king-moves",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The king is the most important piece",
+  "adult": "How the king moves"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "meet",
+   "type": "show",
+   "fen": "4k3/8/8/8/3K4/8/7P/8 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "This is the king, the most important piece in the game.",
+    "adult": "The king is the most important piece. If it is trapped with no way out, the game is over."
+   },
+   "highlights": [
+    "d4"
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "show",
+   "fen": "4k3/8/8/8/3K4/8/7P/8 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "The king moves just one step, in any direction.",
+    "adult": "The king moves one square in any direction. The lit squares are its choices from d4."
+   },
+   "highlights": [
+    "c3",
+    "c4",
+    "c5",
+    "d3",
+    "d5",
+    "e3",
+    "e4",
+    "e5"
+   ]
+  },
+  {
+   "id": "walk",
+   "type": "show",
+   "fen": "4k3/8/8/8/3K4/8/7P/8 w - - 0 1",
+   "durationMs": 6000,
+   "say": {
+    "kid": "Watch the king take one step.",
+    "adult": "Example: the king goes from d4 to e5."
+   },
+   "move": "d4e5"
+  },
+  {
+   "id": "apart",
+   "type": "show",
+   "fen": "8/8/8/3k4/8/3K4/7P/8 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "The two kings can never stand next to each other. The lit squares are not allowed for either king.",
+    "adult": "A king may never stand next to the other king. So c4, d4 and e4 are not allowed for either king."
+   },
+   "highlights": [
+    "c4",
+    "d4",
+    "e4"
+   ]
+  },
+  {
+   "id": "take-e4",
+   "type": "move",
+   "fen": "4k3/8/8/8/4p3/4K3/8/8 w - - 0 1",
+   "moves": [
+    "e3e4"
+   ],
+   "say": {
+    "kid": "The black pawn is right in front of your king. Let's capture it!",
+    "adult": "Task: capture the pawn with the king."
+   },
+   "onCorrect": {
+    "kid": "Great! One step and it's done.",
+    "adult": "Correct! The pawn was not defended."
+   },
+   "onWrong": {
+    "kid": "The king moves just one step, and the pawn is right in front of it.",
+    "adult": "The pawn is on the square right in front of the king, on e4."
+   }
+  },
+  {
+   "id": "take-f5",
+   "type": "move",
+   "fen": "4k3/8/8/5n2/4K3/8/7P/8 w - - 0 1",
+   "moves": [
+    "e4f5"
+   ],
+   "say": {
+    "kid": "The black knight is next to your king, on the slant. Let's capture it with the king!",
+    "adult": "Task: capture the knight with the king."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The king can capture too.",
+    "adult": "Correct! The knight was not defended."
+   },
+   "onWrong": {
+    "kid": "The knight is on the square next to the king, on the slant.",
+    "adult": "The knight is on f5, one diagonal step away."
+   }
+  },
+  {
+   "id": "any",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/8/7P/4K3 w - - 0 1",
+   "moves": [
+    "e1d1",
+    "e1d2",
+    "e1e2",
+    "e1f2",
+    "e1f1"
+   ],
+   "say": {
+    "kid": "Let's move the king one step, in any direction you like.",
+    "adult": "Task: move the king one square."
+   },
+   "onCorrect": {
+    "kid": "Great! Just one step.",
+    "adult": "Correct! One square."
+   },
+   "onWrong": {
+    "kid": "The king never moves more than one step.",
+    "adult": "Only one square, in any direction."
+   }
+  }
+ ]
+}

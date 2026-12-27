@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Replaced by the value of `flutter build web --base-href`. -->
+  <base href="/p/787ae22c336f2ef9/">
+
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Oasis">
+  <meta name="theme-color" content="#1F5E4B">
+
+  <!-- Home-screen shortcut (iOS and Android). Brand values come from
+       lib/core/brand/brand.dart via tool/web/apply_brand.dart. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Oasis">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Digital Oasis</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #F6F1E7; }
+  </style>
+  <script>
+    // Start the two big downloads (the app and the graphics engine) while
+    // flutter_bootstrap.js is still loading, instead of after it. The
+    // engine build is picked the way Flutter's loader picks it, so the
+    // file fetched here is the one the app uses (no second download).
+    (function () {
+      var chromium = typeof Intl.v8BreakIterator !== 'undefined' &&
+        typeof Intl.Segmenter !== 'undefined' &&
+        typeof ImageDecoder !== 'undefined' &&
+        (navigator.vendor === 'Google Inc.' || navigator.userAgent.indexOf('Edg/') !== -1);
+      var engine = chromium ? 'canvaskit/chromium/' : 'canvaskit/';
+      function hint(rel, href, as) {
+        var link = document.createElement('link');
+        link.rel = rel;
+        link.href = href;
+        if (as) link.as = as;
+        if (as === 'fetch') link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+        return link;
+      }
+      // Start-up marks for the web check: when the graphics engine's code
+      // starts and ends compiling. They hold no app state.
+      function mark(name) {
+        try { performance.mark('app:' + name); } catch (_) {}
+      }
+      ['instantiateStreaming', 'instantiate', 'compileStreaming'].forEach(function (fn) {
+        var original = WebAssembly[fn];
+        if (typeof original !== 'function') return;
+        WebAssembly[fn] = function () {
+          mark('wasm ' + fn + ' start');
+          return original.apply(WebAssembly, arguments).then(function (result) {
+            mark('wasm ' + fn + ' done');
+            return result;
+          });
+        };
+      });
+      hint('preload', 'main.dart.js', 'script');
+      hint('preload', engine + 'canvaskit.wasm', 'fetch');
+      // Fetch the bundled fonts now, at low priority so the browser serves
+      // the two big files first; the app registers these bytes before its
+      // first frame (lib/core/theme/bundled_fonts.dart, same list), so
+      // nothing waits for them later and nothing downloads them twice.
+      // (Waiting for the engine file's load event started them too late:
+      // the page is busy reading the app code then.)
+      var fonts = [
+        'assets/fonts/AppSans-Regular.ttf',
+        'assets/fonts/AppSans-Bold.ttf',
+        'assets/fonts/AppArabic-Regular.ttf',
+        'assets/fonts/AppArabic-Bold.ttf',
+        'assets/fonts/AppSymbols-Regular.ttf'
+      ];
+      window.__startFontFetch = function () {
+        if (window.__appFontBytes) return;
+        window.__appFontBytes = {};
+        fonts.forEach(function (asset) {
+          window.__appFontBytes[asset] = fetch('assets/' + asset, { priority: 'low' }).then(function (r) {
+            return r.ok ? r.arrayBuffer() : null;
+          }, function () { return null; });
+        });
+      };
+      window.__startFontFetch();
+      hint('modulepreload', engine + 'canvaskit.js');
+    })();
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

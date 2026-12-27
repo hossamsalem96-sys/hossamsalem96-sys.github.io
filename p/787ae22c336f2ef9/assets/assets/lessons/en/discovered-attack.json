@@ -1,0 +1,130 @@
+{
+ "skillId": "discovered-attack",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Let's uncover an attack",
+  "adult": "The discovered attack and its strongest form"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "hidden",
+   "type": "show",
+   "fen": "b3k3/8/8/8/N7/8/5PPP/R5K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The knight stands in front of the rook and blocks its path. The rook is hiding behind it.",
+    "adult": "The knight on a4 blocks the a-file in front of the rook. If the knight moves, the path to a8 opens."
+   },
+   "highlights": [
+    "a4"
+   ],
+   "arrows": [
+    [
+     "a1",
+     "a8"
+    ]
+   ]
+  },
+  {
+   "id": "discover",
+   "type": "show",
+   "fen": "b3k3/8/8/8/N7/8/5PPP/R5K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The knight moved, and now the white rook suddenly attacks the black bishop! This is a discovered attack.",
+    "adult": "Nc5 uncovers the rook's attack on a8. This is a discovered attack."
+   },
+   "move": "a4c5",
+   "arrows": [
+    [
+     "a1",
+     "a8"
+    ]
+   ]
+  },
+  {
+   "id": "check",
+   "type": "show",
+   "fen": "r3k3/8/8/8/4B3/8/5PPP/4R1K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Even stronger is a discovered check. The bishop moves, so the rook gives check, and the bishop itself attacks the black rook.",
+    "adult": "A discovered check: after Bd5+, Black must answer the check, and then Bxa8 follows."
+   },
+   "move": "e4d5",
+   "arrows": [
+    [
+     "e1",
+     "e8"
+    ],
+    [
+     "d5",
+     "a8"
+    ]
+   ]
+  },
+  {
+   "id": "win-queen",
+   "type": "move",
+   "fen": "4k3/8/8/2q5/4N3/8/5PPP/4R1K1 w - - 0 1",
+   "moves": [
+    "e4c5"
+   ],
+   "say": {
+    "kid": "Move the knight to uncover the rook's check, and take the queen at the same time!",
+    "adult": "Your task: a discovered check that wins the queen."
+   },
+   "onCorrect": {
+    "kid": "Great move! We took the queen, and the rook gave check.",
+    "adult": "Correct! Nxc5+ is a discovered check that wins the queen."
+   },
+   "onWrong": {
+    "kid": "Not that one. The knight can take the queen right away, and the rook gives check at the same moment.",
+    "adult": "Not that one. The answer is Nxc5, with a discovered check."
+   }
+  },
+  {
+   "id": "uncover-queen",
+   "type": "move",
+   "fen": "3k4/6q1/8/1P6/3N4/8/1B3PPP/6K1 w - - 0 1",
+   "moves": [
+    "d4e6",
+    "d4c6"
+   ],
+   "say": {
+    "kid": "The bishop is hiding behind the knight. Move the knight with check, and the bishop attacks the queen!",
+    "adult": "Your task: a knight move with check that uncovers the bishop's attack on the queen."
+   },
+   "onCorrect": {
+    "kid": "Well done! The king must get out of check, then the bishop takes the queen.",
+    "adult": "Correct! A knight check and the bishop's attack on g7 in one move."
+   },
+   "onWrong": {
+    "kid": "Not that one. The knight must give check to the king as it moves.",
+    "adult": "Not that one. You need a knight move that gives check."
+   }
+  },
+  {
+   "id": "bishop-takes",
+   "type": "move",
+   "fen": "3k4/7r/8/8/8/3B4/5PPP/3Q2K1 w - - 0 1",
+   "moves": [
+    "d3h7"
+   ],
+   "say": {
+    "kid": "The queen is behind the bishop. Move the bishop to take the rook, and the queen gives check!",
+    "adult": "Your task: take the rook with the bishop, with a discovered check by the queen."
+   },
+   "onCorrect": {
+    "kid": "Well done! We took the rook, and the queen gave check.",
+    "adult": "Correct! Bxh7+ is a discovered check."
+   },
+   "onWrong": {
+    "kid": "Not that one. The bishop can take the rook on h7.",
+    "adult": "Not that one. Take the rook with the bishop."
+   }
+  }
+ ]
+}

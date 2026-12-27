@@ -1,0 +1,141 @@
+{
+ "skillId": "mate-with-two-rooks",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Two rooks give checkmate",
+  "adult": "Checkmate with two rooks (the ladder)"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "cut",
+   "type": "show",
+   "fen": "8/8/8/4k3/8/8/R7/1R4K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The rook builds a wall! On rank 4, it stops the black king from coming down.",
+    "adult": "The rook on the 4th rank closes that rank, so the king stays trapped above it."
+   },
+   "move": "a2a4",
+   "arrows": [
+    [
+     "a2",
+     "a4"
+    ]
+   ]
+  },
+  {
+   "id": "ladder",
+   "type": "show",
+   "fen": "8/8/8/4k3/R7/8/8/1R4K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Now the other rook gives check on rank 5, so the king must go up. It is like a ladder: one rook, then the other!",
+    "adult": "Rb5 is check, and the rook on a4 still closes the 4th rank, so the king is forced up. The two rooks take turns, like the steps of a ladder."
+   },
+   "move": "b1b5",
+   "highlights": [
+    "a4",
+    "b5"
+   ]
+  },
+  {
+   "id": "far-away",
+   "type": "show",
+   "fen": "8/8/2k5/R7/8/8/7K/1R6 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "If the king comes close to a rook, move the rook far away to the other side! The rook works from far away, and the king cannot reach it.",
+    "adult": "When the king comes close to the rook's line (here b6), the rook moves to the far file: Rh1. Then the ladder goes on safely from a distance."
+   },
+   "move": "b1h1",
+   "highlights": [
+    "b6"
+   ],
+   "arrows": [
+    [
+     "b1",
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "finish",
+   "type": "show",
+   "fen": "4k3/1R6/8/8/8/8/8/R5K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The king reached the last row. One rook closes rank 7, and the other gives check on rank 8: checkmate!",
+    "adult": "The last step: Rb7 closes the 7th rank, and Ra8 is checkmate."
+   },
+   "move": "a1a8",
+   "arrows": [
+    [
+     "a1",
+     "a8"
+    ]
+   ]
+  },
+  {
+   "id": "mate-top",
+   "type": "move",
+   "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+   "moves": [
+    "b1b8"
+   ],
+   "say": {
+    "kid": "Your turn! The rook on a7 closes rank 7. Your task: checkmate with the other rook.",
+    "adult": "The 7th rank is closed. Your task: give checkmate."
+   },
+   "onCorrect": {
+    "kid": "Great move! The two rooks gave checkmate.",
+    "adult": "Correct! Rb8 is checkmate."
+   },
+   "onWrong": {
+    "kid": "Not that one. The rook on a7 stays where it is, and the other rook goes up to rank 8.",
+    "adult": "Not that move. The rook on a7 stays, and the right move is Rb8."
+   }
+  },
+  {
+   "id": "mate-side",
+   "type": "move",
+   "fen": "k7/8/8/8/8/8/1R6/2R3K1 w - - 0 1",
+   "moves": [
+    "c1a1"
+   ],
+   "say": {
+    "kid": "The ladder works on the side too! The rook on b2 closes the b-file. Your task: checkmate.",
+    "adult": "The same idea with files: the b-file is closed. Your task: give checkmate."
+   },
+   "onCorrect": {
+    "kid": "Great! The king is stuck on the a-file.",
+    "adult": "Correct! Ra1 gives checkmate on the a-file."
+   },
+   "onWrong": {
+    "kid": "Not yet. The other rook goes to the a-file.",
+    "adult": "Not that move. Ra1 is checkmate. Watch out: Rc7 is stalemate, which is a draw."
+   }
+  },
+  {
+   "id": "mate-black",
+   "type": "move",
+   "fen": "1r4k1/8/8/8/8/8/r7/6K1 b - - 0 1",
+   "moves": [
+    "b8b1"
+   ],
+   "say": {
+    "kid": "Now you play Black! The rook on a2 closes rank 2. Your task: checkmate the white king.",
+    "adult": "Now you play Black, and the 2nd rank is closed. Your task: give checkmate."
+   },
+   "onCorrect": {
+    "kid": "Great move! Checkmate with Black too.",
+    "adult": "Correct! Rb1 is checkmate."
+   },
+   "onWrong": {
+    "kid": "Not that one. The rook on a2 stays, and the other rook goes down to rank 1.",
+    "adult": "Not that move. The rook on a2 stays where it is, and the right move is Rb1."
+   }
+  }
+ ]
+}

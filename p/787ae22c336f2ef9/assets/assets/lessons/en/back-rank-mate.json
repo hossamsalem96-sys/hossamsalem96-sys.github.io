@@ -1,0 +1,127 @@
+{
+ "skillId": "back-rank-mate",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The back-rank trap",
+  "adult": "Back-rank checkmate"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "idea",
+   "type": "show",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The black king is trapped behind its own pawns. The rook reaches the last row, and it is checkmate!",
+    "adult": "Black's pawns trap their own king on the back rank. So Re8 is checkmate: the king has no square to escape to."
+   },
+   "move": "e1e8",
+   "arrows": [
+    [
+     "e1",
+     "e8"
+    ]
+   ]
+  },
+  {
+   "id": "window",
+   "type": "show",
+   "fen": "6k1/5pp1/7p/8/8/8/5PPP/4R1K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Here Black made an escape square for the king with the pawn on h6. The rook gives check, but the king escapes to h7.",
+    "adult": "The pawn on h6 left the king an escape square: h7. So Re8 is just check, not checkmate."
+   },
+   "move": "e1e8",
+   "highlights": [
+    "h7"
+   ]
+  },
+  {
+   "id": "guard",
+   "type": "show",
+   "fen": "3r2k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Here Black's rook on d8 guards the last row. If the white rook goes to e8, it is captured right away.",
+    "adult": "When a rook guards the back rank, there is no checkmate: Re8 is check, and Black answers Rxe8."
+   },
+   "highlights": [
+    "d8"
+   ],
+   "arrows": [
+    [
+     "e1",
+     "e8"
+    ]
+   ]
+  },
+  {
+   "id": "rook-mate",
+   "type": "move",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "d1d8"
+   ],
+   "say": {
+    "kid": "Your turn! Your task: checkmate with the rook on the last row.",
+    "adult": "Your task: back-rank checkmate with the rook."
+   },
+   "onCorrect": {
+    "kid": "Great move! Checkmate. The king had nowhere to run.",
+    "adult": "Correct! Rd8 is checkmate."
+   },
+   "onWrong": {
+    "kid": "Not that one. The rook goes straight up to rank 8.",
+    "adult": "Not that move. The rook goes to d8."
+   }
+  },
+  {
+   "id": "queen-mate",
+   "type": "move",
+   "fen": "6k1/5ppp/8/8/8/8/1Q3PPP/6K1 w - - 0 1",
+   "moves": [
+    "b2b8"
+   ],
+   "say": {
+    "kid": "The queen can do it too! Your task: checkmate on the last row.",
+    "adult": "Your task: back-rank checkmate with the queen."
+   },
+   "onCorrect": {
+    "kid": "Great! The queen closed the whole row.",
+    "adult": "Correct! Qb8 is checkmate."
+   },
+   "onWrong": {
+    "kid": "Not that one. The queen goes straight up to rank 8.",
+    "adult": "Not that move. The queen goes to b8."
+   }
+  },
+  {
+   "id": "make-window",
+   "type": "move",
+   "fen": "4r1k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "h2h3",
+    "h2h4",
+    "g2g3",
+    "g2g4",
+    "f2f3",
+    "f2f4"
+   ],
+   "say": {
+    "kid": "Black's rook wants to reach e1 and give checkmate! Your task: make an escape square for the white king by moving a pawn.",
+    "adult": "Black threatens Re1 checkmate. Your task: give your king an escape square by moving a pawn."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now the king has a place to escape. The most common way is the move h3.",
+    "adult": "Correct! Your king now has an escape square. h3 is the most common choice."
+   },
+   "onWrong": {
+    "kid": "Not that one. Move one of the pawns in front of the king, so the king gets an empty square.",
+    "adult": "Not that move. Move a pawn from f2, g2 or h2."
+   }
+  }
+ ]
+}
