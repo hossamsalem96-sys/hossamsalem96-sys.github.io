@@ -1,0 +1,53 @@
+{
+  "about": "Where every nature recording comes from, and its licence. A sound with a file here replaces the temporary one the app makes. The file must be in this folder.",
+  "sounds": {
+    "rain": {
+      "file": null,
+      "title": "Summer Rain on Terrace",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/s1019.html",
+      "licence": "CC0-1.0",
+      "checked": "28 Dec 2026, on the sound's page: Free and Royalty Free; the site's licence page: CC0 1.0"
+    },
+    "sea": {
+      "file": null,
+      "title": "Small waves, rocks and beach",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/s1445.html",
+      "licence": "CC0-1.0",
+      "checked": "28 Dec 2026, on the sound's page: Free and Royalty Free; the site's licence page: CC0 1.0"
+    },
+    "forest": {
+      "file": null,
+      "title": "Evening Birds",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/s1859.html",
+      "licence": "CC0-1.0",
+      "checked": "28 Dec 2026, on the sound's page: Free and Royalty Free; the site's licence page: CC0 1.0"
+    },
+    "stream": {
+      "file": null,
+      "title": "Small Stream",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/s0823.html",
+      "licence": "CC0-1.0",
+      "checked": "28 Dec 2026, on the sound's page: Free and Royalty Free; the site's licence page: CC0 1.0"
+    },
+    "night": {
+      "file": null,
+      "title": "Night crickets.wav",
+      "author": "o_ciz (Freesound)",
+      "page": "https://freesound.org/people/o_ciz/sounds/475652/",
+      "licence": "CC0-1.0",
+      "checked": "28 and 29 Dec 2026, two web searches of the page: Creative Commons 0. Freesound does not allow Claude to open pages, so the licence box is looked at once more when the file is downloaded"
+    },
+    "fire": {
+      "file": null,
+      "title": "Inside fireplace (Crackling)",
+      "author": "Sadiquecat (Freesound)",
+      "page": "https://freesound.org/people/Sadiquecat/sounds/800660/",
+      "licence": "CC0-1.0",
+      "checked": "28 Dec 2026, on the sound's page: Creative Commons 0"
+    }
+  }
+}
