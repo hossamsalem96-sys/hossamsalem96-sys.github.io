@@ -1,0 +1,4 @@
+{
+  "note": "Recorded coach clips. Key: the clip id, as in docs/specs/offline-content.md section 2. Value: the file in this folder. A sentence that names a move or a piece is recorded without the name.",
+  "clips": {}
+}
