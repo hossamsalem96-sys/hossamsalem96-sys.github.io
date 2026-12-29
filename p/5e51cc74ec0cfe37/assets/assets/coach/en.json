@@ -1,0 +1,518 @@
+{
+ "dialect": "en",
+ "version": 1,
+ "note": "English library (T27, 25 Dec 2026). Starter library (13 Dec 2026); expanded in the coach-content week. {better} = the better move, said in words by moveWords (square kept left to right); in 'why' lines {piece} = piece name from pieceNames, {square} = square like e4.",
+ "lines": [
+  {
+   "id": "en.kid.best.1",
+   "audience": "kid",
+   "quality": "best",
+   "text": "Excellent move! This is the best move."
+  },
+  {
+   "id": "en.kid.best.2",
+   "audience": "kid",
+   "quality": "best",
+   "text": "Great! A very strong move."
+  },
+  {
+   "id": "en.kid.best.3",
+   "audience": "kid",
+   "quality": "best",
+   "text": "There is no better move than this one."
+  },
+  {
+   "id": "en.kid.good.1",
+   "audience": "kid",
+   "quality": "good",
+   "text": "Good move, let's keep going like this."
+  },
+  {
+   "id": "en.kid.good.2",
+   "audience": "kid",
+   "quality": "good",
+   "text": "Nice, a well-chosen move."
+  },
+  {
+   "id": "en.kid.good.3",
+   "audience": "kid",
+   "quality": "good",
+   "text": "Good! Clear thinking."
+  },
+  {
+   "id": "en.kid.inaccuracy.1",
+   "audience": "kid",
+   "quality": "inaccuracy",
+   "text": "Not bad, but {better} was a little better."
+  },
+  {
+   "id": "en.kid.inaccuracy.2",
+   "audience": "kid",
+   "quality": "inaccuracy",
+   "text": "Good. Later, let's think about {better}."
+  },
+  {
+   "id": "en.kid.inaccuracy.3",
+   "audience": "kid",
+   "quality": "inaccuracy",
+   "text": "Very close! Playing {better} would have been just a little better."
+  },
+  {
+   "id": "en.kid.mistake.1",
+   "audience": "kid",
+   "quality": "mistake",
+   "text": "Oh! There was a better move: {better}. Let's look at the pieces under attack."
+  },
+  {
+   "id": "en.kid.mistake.2",
+   "audience": "kid",
+   "quality": "mistake",
+   "text": "That's okay, we all make mistakes. There was a stronger move: {better}."
+  },
+  {
+   "id": "en.kid.mistake.3",
+   "audience": "kid",
+   "quality": "mistake",
+   "text": "Wait! Playing {better} would have been better."
+  },
+  {
+   "id": "en.kid.blunder.1",
+   "audience": "kid",
+   "quality": "blunder",
+   "text": "That's okay! Something important was lost. Playing {better} would have been much better."
+  },
+  {
+   "id": "en.kid.blunder.2",
+   "audience": "kid",
+   "quality": "blunder",
+   "text": "Don't worry, taking your time before you move helps a lot. A better move was {better}."
+  },
+  {
+   "id": "en.kid.blunder.3",
+   "audience": "kid",
+   "quality": "blunder",
+   "text": "Oh! This move cost a lot. The answer was {better}."
+  },
+  {
+   "id": "en.kid.missedMate.1",
+   "audience": "kid",
+   "quality": "missedMate",
+   "text": "You had checkmate! {better} was checkmate."
+  },
+  {
+   "id": "en.kid.missedMate.2",
+   "audience": "kid",
+   "quality": "missedMate",
+   "text": "You missed a chance to win right away with {better}."
+  },
+  {
+   "id": "en.kid.missedMate.3",
+   "audience": "kid",
+   "quality": "missedMate",
+   "text": "Let's look again… playing {better} would have given checkmate!"
+  },
+  {
+   "id": "en.kid.mate.1",
+   "audience": "kid",
+   "quality": "mate",
+   "text": "Checkmate! Great move!"
+  },
+  {
+   "id": "en.kid.mate.2",
+   "audience": "kid",
+   "quality": "mate",
+   "text": "A great win! Well done."
+  },
+  {
+   "id": "en.kid.mate.3",
+   "audience": "kid",
+   "quality": "mate",
+   "text": "Checkmate! A strong end to the game."
+  },
+  {
+   "id": "en.adult.best.1",
+   "audience": "adult",
+   "quality": "best",
+   "text": "Excellent, this is the best move."
+  },
+  {
+   "id": "en.adult.best.2",
+   "audience": "adult",
+   "quality": "best",
+   "text": "A very precise move."
+  },
+  {
+   "id": "en.adult.best.3",
+   "audience": "adult",
+   "quality": "best",
+   "text": "Exactly right, and there is no better choice."
+  },
+  {
+   "id": "en.adult.good.1",
+   "audience": "adult",
+   "quality": "good",
+   "text": "Good move."
+  },
+  {
+   "id": "en.adult.good.2",
+   "audience": "adult",
+   "quality": "good",
+   "text": "A sound, calm choice."
+  },
+  {
+   "id": "en.adult.good.3",
+   "audience": "adult",
+   "quality": "good",
+   "text": "Nice, a sensible move."
+  },
+  {
+   "id": "en.adult.inaccuracy.1",
+   "audience": "adult",
+   "quality": "inaccuracy",
+   "text": "Fine, but {better} was a little more precise."
+  },
+  {
+   "id": "en.adult.inaccuracy.2",
+   "audience": "adult",
+   "quality": "inaccuracy",
+   "text": "There is a better move: {better}."
+  },
+  {
+   "id": "en.adult.inaccuracy.3",
+   "audience": "adult",
+   "quality": "inaccuracy",
+   "text": "Not bad, but {better} is a little stronger."
+  },
+  {
+   "id": "en.adult.mistake.1",
+   "audience": "adult",
+   "quality": "mistake",
+   "text": "A mistake: {better} was clearly better here."
+  },
+  {
+   "id": "en.adult.mistake.2",
+   "audience": "adult",
+   "quality": "mistake",
+   "text": "This move gives away some of your position; the better move was {better}."
+  },
+  {
+   "id": "en.adult.mistake.3",
+   "audience": "adult",
+   "quality": "mistake",
+   "text": "Let's watch for threats; {better} was the right move."
+  },
+  {
+   "id": "en.adult.blunder.1",
+   "audience": "adult",
+   "quality": "blunder",
+   "text": "A big mistake, and it happens to everyone. You needed {better}."
+  },
+  {
+   "id": "en.adult.blunder.2",
+   "audience": "adult",
+   "quality": "blunder",
+   "text": "This move cost a lot; what was needed was {better}."
+  },
+  {
+   "id": "en.adult.blunder.3",
+   "audience": "adult",
+   "quality": "blunder",
+   "text": "A costly move. The right move was {better}."
+  },
+  {
+   "id": "en.adult.missedMate.1",
+   "audience": "adult",
+   "quality": "missedMate",
+   "text": "There was checkmate here with {better}."
+  },
+  {
+   "id": "en.adult.missedMate.2",
+   "audience": "adult",
+   "quality": "missedMate",
+   "text": "You missed a checkmate: {better}."
+  },
+  {
+   "id": "en.adult.missedMate.3",
+   "audience": "adult",
+   "quality": "missedMate",
+   "text": "Playing {better} would have won the game right away."
+  },
+  {
+   "id": "en.adult.mate.1",
+   "audience": "adult",
+   "quality": "mate",
+   "text": "Checkmate. An excellent game."
+  },
+  {
+   "id": "en.adult.mate.2",
+   "audience": "adult",
+   "quality": "mate",
+   "text": "Checkmate! Clean finish."
+  },
+  {
+   "id": "en.adult.mate.3",
+   "audience": "adult",
+   "quality": "mate",
+   "text": "A win by checkmate. Great play."
+  }
+ ],
+ "pieceNames": {
+  "pawn": "pawn",
+  "knight": "knight",
+  "bishop": "bishop",
+  "rook": "rook",
+  "queen": "queen",
+  "king": "king"
+ },
+ "why": [
+  {
+   "id": "en.kid.why.allowsMate.1",
+   "audience": "kid",
+   "motif": "allowsMate",
+   "text": "Careful, now your opponent can give checkmate!"
+  },
+  {
+   "id": "en.kid.why.allowsMate.2",
+   "audience": "kid",
+   "motif": "allowsMate",
+   "text": "Now there is checkmate against you in one move."
+  },
+  {
+   "id": "en.kid.why.hangsPiece.1",
+   "audience": "kid",
+   "motif": "hangsPiece",
+   "text": "Your {piece} on {square} is not protected."
+  },
+  {
+   "id": "en.kid.why.hangsPiece.2",
+   "audience": "kid",
+   "motif": "hangsPiece",
+   "text": "Your {piece} on {square} has no defender, and your opponent can take it."
+  },
+  {
+   "id": "en.kid.why.missedCapture.1",
+   "audience": "kid",
+   "motif": "missedCapture",
+   "text": "You could have taken the {piece} on {square}."
+  },
+  {
+   "id": "en.kid.why.missedCapture.2",
+   "audience": "kid",
+   "motif": "missedCapture",
+   "text": "You had the chance to take the {piece} on {square} for free."
+  },
+  {
+   "id": "en.adult.why.allowsMate.1",
+   "audience": "adult",
+   "motif": "allowsMate",
+   "text": "This move allows checkmate in one."
+  },
+  {
+   "id": "en.adult.why.allowsMate.2",
+   "audience": "adult",
+   "motif": "allowsMate",
+   "text": "Now your opponent has a direct checkmate."
+  },
+  {
+   "id": "en.adult.why.hangsPiece.1",
+   "audience": "adult",
+   "motif": "hangsPiece",
+   "text": "Your {piece} on {square} is hanging."
+  },
+  {
+   "id": "en.adult.why.hangsPiece.2",
+   "audience": "adult",
+   "motif": "hangsPiece",
+   "text": "Your {piece} on {square} is not protected enough."
+  },
+  {
+   "id": "en.adult.why.missedCapture.1",
+   "audience": "adult",
+   "motif": "missedCapture",
+   "text": "There was a free capture here: the {piece} on {square}."
+  },
+  {
+   "id": "en.adult.why.missedCapture.2",
+   "audience": "adult",
+   "motif": "missedCapture",
+   "text": "You missed a chance to win the {piece} on {square}."
+  }
+ ],
+ "reexplain": [
+  {
+   "id": "en.kid.reexplain.general.simpler",
+   "audience": "kid",
+   "topic": "general",
+   "stage": "simpler",
+   "text": "In other words: there is a better move here, and it is {better}."
+  },
+  {
+   "id": "en.kid.reexplain.general.example",
+   "audience": "kid",
+   "topic": "general",
+   "stage": "example",
+   "text": "Let's picture {better} on the board and see what it does."
+  },
+  {
+   "id": "en.kid.reexplain.general.rationale",
+   "audience": "kid",
+   "topic": "general",
+   "stage": "rationale",
+   "text": "The rule: before you move, look for the best move, not the first one."
+  },
+  {
+   "id": "en.kid.reexplain.allowsMate.simpler",
+   "audience": "kid",
+   "topic": "allowsMate",
+   "stage": "simpler",
+   "text": "In other words: your opponent can win in one move."
+  },
+  {
+   "id": "en.kid.reexplain.allowsMate.example",
+   "audience": "kid",
+   "topic": "allowsMate",
+   "stage": "example",
+   "text": "Let's look at your king: which piece can reach it in one move? Playing {better} would have stopped that."
+  },
+  {
+   "id": "en.kid.reexplain.allowsMate.rationale",
+   "audience": "kid",
+   "topic": "allowsMate",
+   "stage": "rationale",
+   "text": "The rule: after every move, make sure your king is safe."
+  },
+  {
+   "id": "en.kid.reexplain.hangsPiece.simpler",
+   "audience": "kid",
+   "topic": "hangsPiece",
+   "stage": "simpler",
+   "text": "In other words: nobody protects your {piece}, so your opponent takes it for free."
+  },
+  {
+   "id": "en.kid.reexplain.hangsPiece.example",
+   "audience": "kid",
+   "topic": "hangsPiece",
+   "stage": "example",
+   "text": "Let's look at {square}: who attacks this square, and who defends it?"
+  },
+  {
+   "id": "en.kid.reexplain.hangsPiece.rationale",
+   "audience": "kid",
+   "topic": "hangsPiece",
+   "stage": "rationale",
+   "text": "The rule: never leave a piece without protection."
+  },
+  {
+   "id": "en.kid.reexplain.missedCapture.simpler",
+   "audience": "kid",
+   "topic": "missedCapture",
+   "stage": "simpler",
+   "text": "In other words: you had a chance to take the {piece} on {square} for free."
+  },
+  {
+   "id": "en.kid.reexplain.missedCapture.example",
+   "audience": "kid",
+   "topic": "missedCapture",
+   "stage": "example",
+   "text": "Let's see {better}: you take the {piece}, and your own piece stays safe."
+  },
+  {
+   "id": "en.kid.reexplain.missedCapture.rationale",
+   "audience": "kid",
+   "topic": "missedCapture",
+   "stage": "rationale",
+   "text": "The rule: on every turn, look for your opponent's pieces that are not protected."
+  },
+  {
+   "id": "en.adult.reexplain.general.simpler",
+   "audience": "adult",
+   "topic": "general",
+   "stage": "simpler",
+   "text": "In short: {better} would have kept your position better."
+  },
+  {
+   "id": "en.adult.reexplain.general.example",
+   "audience": "adult",
+   "topic": "general",
+   "stage": "example",
+   "text": "Let's compare after {better}: your pieces are more active and the risks are much lower."
+  },
+  {
+   "id": "en.adult.reexplain.general.rationale",
+   "audience": "adult",
+   "topic": "general",
+   "stage": "rationale",
+   "text": "The principle: choose the move that improves your weakest piece or reduces the threats."
+  },
+  {
+   "id": "en.adult.reexplain.allowsMate.simpler",
+   "audience": "adult",
+   "topic": "allowsMate",
+   "stage": "simpler",
+   "text": "In short: your king is now open to a direct checkmate."
+  },
+  {
+   "id": "en.adult.reexplain.allowsMate.example",
+   "audience": "adult",
+   "topic": "allowsMate",
+   "stage": "example",
+   "text": "Let's look at the lines of attack on your king; {better} would have closed them."
+  },
+  {
+   "id": "en.adult.reexplain.allowsMate.rationale",
+   "audience": "adult",
+   "topic": "allowsMate",
+   "stage": "rationale",
+   "text": "The principle: king safety comes first, before any other gain."
+  },
+  {
+   "id": "en.adult.reexplain.hangsPiece.simpler",
+   "audience": "adult",
+   "topic": "hangsPiece",
+   "stage": "simpler",
+   "text": "In short: your {piece} on {square} is not defended enough."
+  },
+  {
+   "id": "en.adult.reexplain.hangsPiece.example",
+   "audience": "adult",
+   "topic": "hangsPiece",
+   "stage": "example",
+   "text": "When you count the attackers and defenders on {square}, your opponent comes out ahead."
+  },
+  {
+   "id": "en.adult.reexplain.hangsPiece.rationale",
+   "audience": "adult",
+   "topic": "hangsPiece",
+   "stage": "rationale",
+   "text": "The principle: every piece needs at least as many defenders as attackers."
+  },
+  {
+   "id": "en.adult.reexplain.missedCapture.simpler",
+   "audience": "adult",
+   "topic": "missedCapture",
+   "stage": "simpler",
+   "text": "In short: you could have taken the {piece} on {square}."
+  },
+  {
+   "id": "en.adult.reexplain.missedCapture.example",
+   "audience": "adult",
+   "topic": "missedCapture",
+   "stage": "example",
+   "text": "After {better}, you win material without losing anything."
+  },
+  {
+   "id": "en.adult.reexplain.missedCapture.rationale",
+   "audience": "adult",
+   "topic": "missedCapture",
+   "stage": "rationale",
+   "text": "The principle: always check for available captures before a quiet move."
+  }
+ ],
+ "moveWords": {
+  "move": "{piece} to {square}",
+  "check": "{move} with check",
+  "castleShort": "castling kingside",
+  "castleLong": "castling queenside",
+  "promotion": "{move}, promoting to a {piece}"
+ }
+}

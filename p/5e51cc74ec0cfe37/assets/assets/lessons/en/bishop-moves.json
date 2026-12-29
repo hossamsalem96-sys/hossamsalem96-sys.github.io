@@ -1,0 +1,141 @@
+{
+ "skillId": "bishop-moves",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The bishop moves on a slant",
+  "adult": "How the bishop moves"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "meet",
+   "type": "show",
+   "fen": "4k3/8/8/8/3B4/8/7P/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "This is the bishop. It moves only on slanted lines.",
+    "adult": "The bishop moves along a diagonal, as many squares as it likes."
+   },
+   "highlights": [
+    "d4"
+   ]
+  },
+  {
+   "id": "lines",
+   "type": "show",
+   "fen": "4k3/8/8/8/3B4/8/7P/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "The arrows show the bishop's paths. Any empty square on them is allowed.",
+    "adult": "All four diagonals from d4 are open to the bishop."
+   },
+   "arrows": [
+    [
+     "d4",
+     "a1"
+    ],
+    [
+     "d4",
+     "h8"
+    ],
+    [
+     "d4",
+     "a7"
+    ],
+    [
+     "d4",
+     "g1"
+    ]
+   ]
+  },
+  {
+   "id": "color",
+   "type": "show",
+   "fen": "4k3/8/8/8/3B4/8/7P/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "A fun fact: this bishop stays on dark squares the whole game.",
+    "adult": "A bishop always stays on one color. The bishop on d4 moves only on dark squares."
+   },
+   "highlights": [
+    "d4",
+    "c3",
+    "e5",
+    "b2",
+    "f6"
+   ]
+  },
+  {
+   "id": "slide",
+   "type": "show",
+   "fen": "4k3/8/8/8/3B4/8/7P/4K3 w - - 0 1",
+   "durationMs": 6000,
+   "say": {
+    "kid": "Watch the bishop slide three squares on a slant in one move.",
+    "adult": "Example: the bishop goes from d4 to g7 in one move."
+   },
+   "move": "d4g7"
+  },
+  {
+   "id": "take-f6",
+   "type": "move",
+   "fen": "4k3/8/5p2/8/8/8/1B6/4K3 w - - 0 1",
+   "moves": [
+    "b2f6"
+   ],
+   "say": {
+    "kid": "Your turn! The bishop can capture the pawn.",
+    "adult": "Task: capture the pawn with the bishop."
+   },
+   "onCorrect": {
+    "kid": "Great! The bishop went along the slant to the pawn.",
+    "adult": "Excellent! The diagonal from b2 to f6 was empty."
+   },
+   "onWrong": {
+    "kid": "The bishop doesn't move on columns or rows. Look for the slanted line.",
+    "adult": "The bishop moves only on diagonals, and the pawn is on the b2–f6 diagonal."
+   }
+  },
+  {
+   "id": "take-b6",
+   "type": "move",
+   "fen": "4k3/8/1p6/8/8/4B3/8/4K3 w - - 0 1",
+   "moves": [
+    "e3b6"
+   ],
+   "say": {
+    "kid": "One more: let's reach the pawn on a slanted line.",
+    "adult": "Again: capture the pawn."
+   },
+   "onCorrect": {
+    "kid": "Excellent! You understand the bishop's move now.",
+    "adult": "Correct!"
+   },
+   "onWrong": {
+    "kid": "The pawn is on the bishop's own slanted line. Look carefully.",
+    "adult": "The pawn is on the diagonal between e3 and b6."
+   }
+  },
+  {
+   "id": "take-h6",
+   "type": "move",
+   "fen": "4k3/8/7p/8/8/8/8/2B1K3 w - - 0 1",
+   "moves": [
+    "c1h6"
+   ],
+   "say": {
+    "kid": "Last one: a long slanted line, all the way to the end!",
+    "adult": "Last task: the target is at the end of a long diagonal."
+   },
+   "onCorrect": {
+    "kid": "Great! Now you know how the bishop moves.",
+    "adult": "Correct! The bishop's move is clear now."
+   },
+   "onWrong": {
+    "kid": "From the bishop, go on a slant up and to the right.",
+    "adult": "Follow the diagonal from c1 to h6."
+   }
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "skillId": "counting-attackers",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Who attacks? Who defends?",
+  "adult": "Counting attackers and defenders on a square"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "count",
+   "type": "show",
+   "fen": "4k3/8/5n2/3p4/4P3/2N5/8/4K3 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Before you capture, count first. There is a black pawn on d5. A white pawn and a white knight attack it: that's two. Only the black knight defends it: that's one.",
+    "adult": "The rule before any capture: count the attackers and the defenders on the square. Two pieces attack d5 (e4 and c3), and only one defends it (f6)."
+   },
+   "highlights": [
+    "d5"
+   ],
+   "arrows": [
+    [
+     "e4",
+     "d5"
+    ],
+    [
+     "c3",
+     "d5"
+    ],
+    [
+     "f6",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "id": "cheapest-first",
+   "type": "show",
+   "fen": "4k3/8/5n2/3p4/4P3/2N5/8/4K3 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Two attackers and one defender, so taking is good. Always start with the cheapest piece: the pawn.",
+    "adult": "There are more attackers, so the capture wins material. Start with the cheapest attacker: exd5."
+   },
+   "move": "e4d5"
+  },
+  {
+   "id": "finish",
+   "type": "show",
+   "fen": "4k3/8/5n2/3P4/8/2N5/8/4K3 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "If the black knight takes the pawn, the white knight takes it. Then Black has lost a pawn and a knight, so it is better for Black not to take.",
+    "adult": "If Black plays Nxd5, White answers Nxd5, and Black has lost a pawn and a knight. So Black should not take back, and White stays a pawn ahead."
+   },
+   "move": "f6d5",
+   "arrows": [
+    [
+     "c3",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "id": "value",
+   "type": "show",
+   "fen": "4k3/8/4p3/3p4/8/8/3Q4/3RK3 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Careful: here there are two attackers and one defender. But the queen takes first, and then the pawn takes the queen. Counting alone is not enough.",
+    "adult": "Counting is not everything: after Qxd5 exd5, White has lost the queen for a pawn. So also look at which piece takes first and what it is worth."
+   },
+   "highlights": [
+    "d5",
+    "d2"
+   ],
+   "arrows": [
+    [
+     "e6",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "id": "pawn-takes",
+   "type": "move",
+   "fen": "4k3/8/4p3/3b4/2P5/8/8/3RK3 w - - 0 1",
+   "moves": [
+    "c4d5"
+   ],
+   "say": {
+    "kid": "A black bishop is on d5, and a pawn protects it. Take it with the right piece!",
+    "adult": "Your task: take the bishop on d5 with your cheapest attacker."
+   },
+   "onCorrect": {
+    "kid": "Great move! The pawn took the bishop. Even if the black pawn takes back, White is still ahead.",
+    "adult": "Correct! cxd5 wins a bishop for a pawn."
+   },
+   "onWrong": {
+    "kid": "Not that one. If the rook takes, the black pawn takes the rook. Take with the pawn.",
+    "adult": "Not that one. Taking with the rook loses it; the right capture is with the c4 pawn."
+   }
+  },
+  {
+   "id": "two-vs-one",
+   "type": "move",
+   "fen": "4k3/8/2n5/4p3/3P4/4PN2/8/4K3 w - - 0 1",
+   "moves": [
+    "d4e5",
+    "f3e5"
+   ],
+   "say": {
+    "kid": "Let's count: who attacks the pawn on e5? Who protects it? If there are more attackers, take it!",
+    "adult": "Your task: count the forces on e5, then capture if the count favors White."
+   },
+   "onCorrect": {
+    "kid": "Well done! Two against one, and White won a pawn.",
+    "adult": "Correct! Two attackers against one defender, and White wins a pawn."
+   },
+   "onWrong": {
+    "kid": "Not that one. Take the pawn on e5.",
+    "adult": "Not that one. Capturing on e5 wins material."
+   }
+  },
+  {
+   "id": "add-attacker",
+   "type": "move",
+   "fen": "4k3/5ppp/4p3/3p4/8/2N5/2P1PPPP/6K1 w - - 0 1",
+   "moves": [
+    "e2e4"
+   ],
+   "say": {
+    "kid": "On d5 there is one attacker (the knight) and one defender (the pawn). Taking now is a mistake! Add another attacker with a pawn.",
+    "adult": "The forces on d5 are equal: one attacker and one defender. Your task: add an attacker instead of capturing."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now two pieces attack d5.",
+    "adult": "Correct! e4 adds a second attacker on d5."
+   },
+   "onWrong": {
+    "kid": "Not that one. If the knight takes, the black pawn takes it back. Move a pawn that attacks d5.",
+    "adult": "Not that one. Pushing a pawn to a square that attacks d5 loses nothing."
+   }
+  }
+ ]
+}

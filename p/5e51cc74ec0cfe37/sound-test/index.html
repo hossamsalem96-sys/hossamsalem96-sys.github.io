@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<!--
+  Background sound test (task T32). An unlisted test page, not part of the
+  app: nothing links to it. It answers one question for the Nature sounds
+  track (T33): does sound keep playing when the screen locks or the page is
+  hidden, with (A) an HTML audio element and Media Session, or (B) Web
+  Audio?
+
+  The page makes its own sound (soft filtered noise, generated here), loads
+  nothing from any other host, sends nothing anywhere and keeps its results
+  only in this browser's localStorage. tool/web_test/sound_background.mjs
+  runs it in headless Chrome; docs/sound-test-iphone.md is the iPhone
+  checklist.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sound test">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <title>Sound test</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #F6F1E7;
+      color: #1C2A25;
+      font: 18px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 26px; margin: 4px 0 12px; }
+    .ar { direction: rtl; text-align: right; display: block; }
+    p { margin: 8px 0; }
+    button {
+      display: block;
+      width: 100%;
+      min-height: 64px;
+      margin: 12px 0;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 14px;
+      background: #1F5E4B;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+    }
+    button.quiet { background: #D9D2C3; color: #1C2A25; }
+    button:disabled { opacity: 0.5; }
+    section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+    h2 { font-size: 20px; margin: 0 0 6px; }
+    #now { font-weight: 600; }
+    .small { font-size: 15px; color: #4A5A54; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Sound test <span class="ar" lang="ar">اختبار الصوت</span></h1>
+
+  <p>Tap one Start button, then lock the screen for 1 minute. Unlock and come
+    back to this page to read the result.
+    <span class="ar" lang="ar">اضغط زر بدء واحدًا، ثم اقفل الشاشة دقيقة واحدة.
+      افتح القفل وارجع إلى هذه الصفحة لتقرأ النتيجة.</span></p>
+
+  <button id="startA" type="button">Start A: audio element
+    <span class="ar" lang="ar">ابدأ أ: عنصر الصوت</span></button>
+  <button id="startB" type="button">Start B: Web Audio
+    <span class="ar" lang="ar">ابدأ ب: Web Audio</span></button>
+  <button id="stop" type="button" class="quiet" disabled>Stop
+    <span class="ar" lang="ar">إيقاف</span></button>
+
+  <p id="now" aria-live="polite"></p>
+
+  <section>
+    <h2>Result A <span class="ar" lang="ar">نتيجة أ</span></h2>
+    <div id="resultA"></div>
+  </section>
+  <section>
+    <h2>Result B <span class="ar" lang="ar">نتيجة ب</span></h2>
+    <div id="resultB"></div>
+  </section>
+
+  <button id="clear" type="button" class="quiet">Clear results
+    <span class="ar" lang="ar">مسح النتائج</span></button>
+
+  <p class="small">The sound is a soft, quiet noise made by this page. Nothing
+    is sent anywhere; the results stay in this browser only.
+    <span class="ar" lang="ar">الصوت ضجيج خفيف وهادئ تصنعه هذه الصفحة. لا يُرسَل أي
+      شيء إلى أي مكان، وتبقى النتائج في هذا المتصفح فقط.</span></p>
+</main>
+
+<script>
+'use strict';
+(function () {
+  const STORE_KEY = 'sound-test-results-v1';
+  // The audio element's file loops; a long loop lets the page count the
+  // time played across a 1-minute lock even when its timer did not run.
+  const LOOP_A_SECONDS = 240;
+  const RATE_A = 8000;
+  const LOOP_B_SECONDS = 20;
+  const FADE_SECONDS = 0.5;
+  // Audio time that moved less than this in one second counts as stalled.
+  const ADVANCE_MIN = 0.3;
+  // After coming back, the sound must move this much within RESUME_WAIT_MS.
+  const RESUME_MIN = 1.0;
+  const RESUME_WAIT_MS = 4000;
+
+  const NAMES = {
+    A: { en: 'A (audio element)', ar: 'أ (عنصر الصوت)' },
+    B: { en: 'B (Web Audio)', ar: 'ب (Web Audio)' },
+  };
+
+  // ---- The sound: soft low-passed noise, the same every time. ----------
+
+  function random(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /** [seconds] of noise at [rate] that loops without a click. */
+  function makeSamples(rate, seconds) {
+    const n = Math.round(rate * seconds);
+    const fade = Math.round(rate * FADE_SECONDS);
+    const raw = new Float32Array(n + fade);
+    const next = random(32);
+    const low = 1 - Math.exp((-2 * Math.PI * 450) / rate);
+    const high = Math.exp((-2 * Math.PI * 40) / rate);
+    let l1 = 0;
+    let l2 = 0;
+    let hpIn = 0;
+    let hpOut = 0;
+    for (let i = 0; i < raw.length; i++) {
+      const white = next() * 2 - 1;
+      l1 += (white - l1) * low;
+      l2 += (l1 - l2) * low;
+      hpOut = high * (hpOut + l2 - hpIn);
+      hpIn = l2;
+      raw[i] = hpOut;
+    }
+    // The tail fades into the head, so the loop point is smooth.
+    const out = raw.subarray(0, n);
+    for (let i = 0; i < fade; i++) {
+      const x = i / fade;
+      out[i] = raw[i] * Math.sqrt(x) + raw[n + i] * Math.sqrt(1 - x);
+    }
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += out[i] * out[i];
+    const gain = 0.05 / Math.sqrt(sum / n || 1);
+    for (let i = 0; i < n; i++) {
+      out[i] = Math.max(-0.9, Math.min(0.9, out[i] * gain));
+    }
+    return out;
+  }
+
+  /** 16-bit mono PCM WAV of [samples]. */
+  function wavBlob(samples, rate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const v = new DataView(buffer);
+    const text = (at, s) => { for (let i = 0; i < s.length; i++) v.setUint8(at + i, s.charCodeAt(i)); };
+    text(0, 'RIFF');
+    v.setUint32(4, 36 + samples.length * 2, true);
+    text(8, 'WAVE');
+    text(12, 'fmt ');
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true);
+    v.setUint32(28, rate * 2, true);
+    v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true);
+    text(36, 'data');
+    v.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      v.setInt16(44 + i * 2, Math.round(samples[i] * 32767), true);
+    }
+    return new Blob([buffer], { type: 'audio/wav' });
+  }
+
+  // ---- The two ways of playing. ----------------------------------------
+
+  let audioEl = null;
+  let audioUrl = null;
+  let ctx = null;
+  let source = null;
+
+  function startA() {
+    if (!audioEl) {
+      audioUrl = URL.createObjectURL(wavBlob(makeSamples(RATE_A, LOOP_A_SECONDS), RATE_A));
+      audioEl = document.createElement('audio');
+      audioEl.setAttribute('playsinline', '');
+      audioEl.loop = true;
+      audioEl.preload = 'auto';
+      audioEl.src = audioUrl;
+      document.body.appendChild(audioEl);
+    }
+    try {
+      audioEl.currentTime = 0;
+    } catch (_) {
+      // Not loaded yet: it starts at 0 anyway.
+    }
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Sound test', artist: 'Test page' });
+        navigator.mediaSession.setActionHandler('play', () => { audioEl.play().catch(() => {}); });
+        navigator.mediaSession.setActionHandler('pause', () => { audioEl.pause(); });
+      } catch (_) {
+        // An older browser without these actions: the test still runs.
+      }
+    }
+    audioEl.onplay = () => setPlaybackState('playing');
+    audioEl.onpause = () => setPlaybackState('paused');
+    return audioEl.play();
+  }
+
+  function setPlaybackState(state) {
+    if ('mediaSession' in navigator) {
+      try { navigator.mediaSession.playbackState = state; } catch (_) { /* not supported */ }
+    }
+  }
+
+  function stopA() {
+    if (!audioEl) return;
+    audioEl.onpause = null;
+    audioEl.pause();
+    setPlaybackState('none');
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler('play', null);
+        navigator.mediaSession.setActionHandler('pause', null);
+        navigator.mediaSession.metadata = null;
+      } catch (_) { /* not supported */ }
+    }
+  }
+
+  function startB() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return Promise.reject(new Error('No Web Audio in this browser'));
+    if (!ctx) ctx = new Ctx();
+    const samples = makeSamples(ctx.sampleRate, LOOP_B_SECONDS);
+    const buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
+    buffer.getChannelData(0).set(samples);
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(ctx.destination);
+    source.start();
+    return ctx.resume();
+  }
+
+  function stopB() {
+    if (source) {
+      try { source.stop(); } catch (_) { /* already stopped */ }
+      source.disconnect();
+      source = null;
+    }
+    if (ctx) ctx.suspend().catch(() => {});
+  }
+
+  /** The method's own sound clock, in seconds. */
+  function rawTime(method) {
+    if (method === 'A') return audioEl ? audioEl.currentTime : 0;
+    return ctx ? ctx.currentTime : 0;
+  }
+
+  function stateOf(method) {
+    if (method === 'A') return audioEl ? (audioEl.paused ? 'paused' : 'playing') : 'none';
+    return ctx ? ctx.state : 'none';
+  }
+
+  // ---- Accounting. -----------------------------------------------------
+
+  let run = null;
+  let timer = null;
+  const results = loadResults();
+
+  function loadResults() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      return { A: saved.A || null, B: saved.B || null };
+    } catch (_) {
+      return { A: null, B: null };
+    }
+  }
+
+  function saveResults() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ A: results.A, B: results.B }));
+    } catch (_) {
+      // Private mode or full storage: results stay on screen only.
+    }
+  }
+
+  function hiddenNow() {
+    return document.visibilityState === 'hidden';
+  }
+
+  // Adds the sound time since the last update to run.played. The audio
+  // element's clock wraps at the loop point; neither clock may add more
+  // than the time that passed.
+  function update(now) {
+    if (!run) return 0;
+    const t = rawTime(run.method);
+    let d = t - run.lastAudio;
+    if (run.method === 'A' && d < -0.5) d += LOOP_A_SECONDS;
+    const wall = (now - run.lastWall) / 1000;
+    d = Math.max(0, Math.min(d, wall + 0.25));
+    run.played += d;
+    run.lastAudio = t;
+    run.lastWall = now;
+    return d;
+  }
+
+  function newResult(method, now) {
+    return {
+      method: method,
+      startedAt: new Date(now).toISOString(),
+      running: true,
+      playedSeconds: 0,
+      hiddenSeconds: 0,
+      playedHiddenSeconds: 0,
+      stalledHiddenSeconds: 0,
+      hiddenTimes: 0,
+      resumed: null,
+      // The once-a-second samples, as a cross-check of the exact spans.
+      ticks: { visibleMoving: 0, visibleStalled: 0, hiddenMoving: 0, hiddenStalled: 0 },
+      state: stateOf(method),
+    };
+  }
+
+  function writeResult() {
+    if (!run) return;
+    const r = results[run.method];
+    const now = Date.now();
+    let hiddenMs = run.hiddenMs;
+    let playedHidden = run.playedHidden;
+    if (run.hiddenSince !== null) {
+      // Still hidden: count the open span too.
+      const open = now - run.hiddenSince;
+      hiddenMs += open;
+      playedHidden += Math.min(run.played - run.playedAtHide, open / 1000);
+    }
+    r.playedSeconds = round(run.played);
+    r.hiddenSeconds = round(hiddenMs / 1000);
+    r.playedHiddenSeconds = round(playedHidden);
+    r.stalledHiddenSeconds = round(Math.max(0, hiddenMs / 1000 - playedHidden));
+    r.hiddenTimes = run.hiddenTimes;
+    r.resumed = run.resumed;
+    r.state = stateOf(run.method);
+    saveResults();
+  }
+
+  function round(x) {
+    return Math.round(x * 10) / 10;
+  }
+
+  function onTick() {
+    if (!run) return;
+    const now = Date.now();
+    const moved = update(now) >= ADVANCE_MIN;
+    const key = (hiddenNow() ? 'hidden' : 'visible') + (moved ? 'Moving' : 'Stalled');
+    results[run.method].ticks[key]++;
+    if (run.returnedAt !== null && run.resumed === null) {
+      if (run.played - run.playedAtReturn >= RESUME_MIN) run.resumed = true;
+      else if (now - run.returnedAt > RESUME_WAIT_MS) run.resumed = false;
+    }
+    writeResult();
+    render();
+  }
+
+  function onVisibility() {
+    if (!run) return;
+    const now = Date.now();
+    update(now);
+    if (hiddenNow()) {
+      if (run.hiddenSince === null) {
+        run.hiddenSince = now;
+        run.playedAtHide = run.played;
+      }
+    } else if (run.hiddenSince !== null) {
+      const span = now - run.hiddenSince;
+      run.hiddenMs += span;
+      run.playedHidden += Math.min(run.played - run.playedAtHide, span / 1000);
+      run.hiddenTimes++;
+      run.hiddenSince = null;
+      run.returnedAt = now;
+      run.playedAtReturn = run.played;
+      run.resumed = null;
+    }
+    writeResult();
+    render();
+  }
+
+  async function start(method) {
+    stop();
+    const now = Date.now();
+    results[method] = newResult(method, now);
+    run = {
+      method: method,
+      played: 0,
+      lastAudio: 0,
+      lastWall: now,
+      hiddenMs: 0,
+      playedHidden: 0,
+      hiddenSince: null,
+      playedAtHide: 0,
+      hiddenTimes: 0,
+      returnedAt: null,
+      playedAtReturn: 0,
+      resumed: null,
+    };
+    let error = null;
+    try {
+      await (method === 'A' ? startA() : startB());
+    } catch (e) {
+      error = (e && e.message) || String(e);
+    }
+    if (!run || run.method !== method) return { ok: false, error: 'stopped' };
+    if (error) {
+      results[method].running = false;
+      results[method].error = error;
+      run = null;
+      saveResults();
+      render();
+      return { ok: false, error: error };
+    }
+    run.lastAudio = rawTime(method);
+    run.lastWall = Date.now();
+    if (hiddenNow()) {
+      run.hiddenSince = run.lastWall;
+      run.playedAtHide = 0;
+    }
+    timer = setInterval(onTick, 1000);
+    writeResult();
+    render();
+    return { ok: true };
+  }
+
+  function stop() {
+    if (!run) return;
+    update(Date.now());
+    if (run.hiddenSince !== null) {
+      // Stopped while hidden: close the span now.
+      const now = Date.now();
+      const span = now - run.hiddenSince;
+      run.hiddenMs += span;
+      run.playedHidden += Math.min(run.played - run.playedAtHide, span / 1000);
+      run.hiddenTimes++;
+      run.hiddenSince = null;
+    }
+    writeResult();
+    const method = run.method;
+    results[method].running = false;
+    clearInterval(timer);
+    timer = null;
+    run = null;
+    if (method === 'A') stopA(); else stopB();
+    results[method].state = stateOf(method);
+    saveResults();
+    render();
+  }
+
+  // ---- What the page shows. --------------------------------------------
+
+  const el = (id) => document.getElementById(id);
+
+  function describe(r) {
+    if (!r) {
+      return { en: 'Not tested yet.', ar: 'لم يُختبر بعد.' };
+    }
+    if (r.error) {
+      return { en: 'Could not start: ' + r.error, ar: 'تعذّر البدء: ' + r.error };
+    }
+    const s = (x) => Math.round(x);
+    const lines = { en: [], ar: [] };
+    if (r.hiddenTimes === 0 && r.hiddenSeconds === 0) {
+      lines.en.push('Played ' + s(r.playedSeconds) + ' s. The screen has not been locked yet.');
+      lines.ar.push('عمل الصوت ' + s(r.playedSeconds) + ' ثانية. لم تُقفَل الشاشة بعد.');
+    } else {
+      lines.en.push('Screen locked or page hidden: ' + s(r.hiddenSeconds) + ' s.');
+      lines.ar.push('مدة قفل الشاشة أو إخفاء الصفحة: ' + s(r.hiddenSeconds) + ' ثانية.');
+      lines.en.push('Sound played while hidden: ' + s(r.playedHiddenSeconds) + ' s.');
+      lines.ar.push('عمل الصوت أثناء الإخفاء: ' + s(r.playedHiddenSeconds) + ' ثانية.');
+      lines.en.push('Sound stopped while hidden: ' + s(r.stalledHiddenSeconds) + ' s.');
+      lines.ar.push('توقف الصوت أثناء الإخفاء: ' + s(r.stalledHiddenSeconds) + ' ثانية.');
+      if (r.resumed === true) {
+        lines.en.push('Sound came back by itself: yes.');
+        lines.ar.push('عاد الصوت وحده: نعم.');
+      } else if (r.resumed === false) {
+        lines.en.push('Sound came back by itself: no.');
+        lines.ar.push('عاد الصوت وحده: لا.');
+      } else if (r.running) {
+        lines.en.push('Checking whether the sound came back…');
+        lines.ar.push('نتحقق هل عاد الصوت…');
+      }
+    }
+    if (r.reloaded) {
+      lines.en.push('The browser reloaded this page during the test, so the sound stopped there.');
+      lines.ar.push('أعاد المتصفح تحميل هذه الصفحة أثناء الاختبار، فتوقف الصوت عندها.');
+    }
+    if (!r.running) {
+      lines.en.push('Test finished.');
+      lines.ar.push('انتهى الاختبار.');
+    }
+    return { en: lines.en.join(' '), ar: lines.ar.join(' ') };
+  }
+
+  function show(target, text) {
+    target.textContent = '';
+    const en = document.createElement('p');
+    en.textContent = text.en;
+    const ar = document.createElement('p');
+    ar.className = 'ar';
+    ar.lang = 'ar';
+    ar.textContent = text.ar;
+    target.append(en, ar);
+  }
+
+  function render() {
+    for (const m of ['A', 'B']) show(el('result' + m), describe(results[m]));
+    el('stop').disabled = !run;
+    if (run) {
+      const n = NAMES[run.method];
+      const t = Math.round(run.played);
+      el('now').textContent = '';
+      el('now').append(
+        'Playing ' + n.en + ': ' + t + ' s.',
+        Object.assign(document.createElement('span'), {
+          className: 'ar',
+          lang: 'ar',
+          textContent: 'يعمل ' + n.ar + ': ' + t + ' ثانية.',
+        }),
+      );
+    } else {
+      el('now').textContent = '';
+    }
+  }
+
+  el('startA').addEventListener('click', () => { start('A'); });
+  el('startB').addEventListener('click', () => { start('B'); });
+  el('stop').addEventListener('click', () => { stop(); });
+  el('clear').addEventListener('click', () => {
+    stop();
+    results.A = null;
+    results.B = null;
+    try { localStorage.removeItem(STORE_KEY); } catch (_) { /* storage off */ }
+    render();
+  });
+  document.addEventListener('visibilitychange', onVisibility);
+  // iOS can bring a page back from its page cache without a visibility
+  // change; treat that as coming back.
+  window.addEventListener('pageshow', onVisibility);
+  window.addEventListener('pagehide', onVisibility);
+
+  // A result saved while a test ran means the browser closed or reloaded
+  // the page during the test.
+  for (const m of ['A', 'B']) {
+    if (results[m] && results[m].running) {
+      results[m].running = false;
+      results[m].reloaded = true;
+    }
+  }
+  saveResults();
+  render();
+
+  // For tool/web_test/sound_background.mjs.
+  window.soundTest = {
+    ready: true,
+    start: start,
+    stop: stop,
+    rawTime: rawTime,
+    state: stateOf,
+    results: () => JSON.parse(JSON.stringify(results)),
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+ "skillId": "stalemate",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Stalemate: a strange draw!",
+  "adult": "Stalemate: no legal moves"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "what",
+   "type": "show",
+   "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "It is Black's turn. The king is not in check, but it has no move! This is called stalemate, and the game ends in a draw.",
+    "adult": "Stalemate: the player whose turn it is is not in check and has no legal move. The game ends in a draw."
+   },
+   "move": "g1g6",
+   "highlights": [
+    "g8",
+    "g7",
+    "h7"
+   ]
+  },
+  {
+   "id": "pawn",
+   "type": "show",
+   "fen": "k7/8/PK6/8/8/8/8/8 w - - 0 1",
+   "durationMs": 8000,
+   "say": {
+    "kid": "Even a pawn can cause stalemate. The black king is trapped, but it is not in check.",
+    "adult": "Another example: after a7, the black king is not in check and has no safe square. This is stalemate."
+   },
+   "move": "a6a7",
+   "highlights": [
+    "a8"
+   ]
+  },
+  {
+   "id": "careful",
+   "type": "show",
+   "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Careful! A move like this turns a win into a draw. Leave the king a move, or give checkmate at once.",
+    "adult": "Careful: when you are ahead, stalemate can throw away the win. Before you move, make sure your opponent still has a move, or that your move is checkmate."
+   },
+   "move": "c1c7",
+   "highlights": [
+    "a8"
+   ]
+  },
+  {
+   "id": "queen-not-stalemate",
+   "type": "move",
+   "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+   "moves": [
+    "g1g7"
+   ],
+   "say": {
+    "kid": "We want checkmate, not stalemate!",
+    "adult": "Task: give checkmate and avoid stalemate."
+   },
+   "onCorrect": {
+    "kid": "Excellent! This is checkmate, not a draw.",
+    "adult": "Correct! Checkmate, and the queen is defended by the king."
+   },
+   "onWrong": {
+    "kid": "That move is not checkmate. Bring the queen next to the black king, where your king defends it.",
+    "adult": "Not checkmate. Bring the queen next to the black king, to a square your king defends."
+   }
+  },
+  {
+   "id": "corner-queen",
+   "type": "move",
+   "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+   "moves": [
+    "c1c8"
+   ],
+   "say": {
+    "kid": "The black king is in the corner. Give checkmate without leaving it with no moves.",
+    "adult": "Task: checkmate in one move, without stalemate."
+   },
+   "onCorrect": {
+    "kid": "Great! The queen gives check, and the king has no way out.",
+    "adult": "Correct! Check on the 8th rank, and the white king closes the other squares."
+   },
+   "onWrong": {
+    "kid": "That's not checkmate. Remember: you must give check first.",
+    "adult": "That's not checkmate. Checkmate needs a check that attacks the king itself."
+   }
+  },
+  {
+   "id": "rook-not-stalemate",
+   "type": "move",
+   "fen": "7k/5K2/8/8/8/8/8/1R6 w - - 0 1",
+   "moves": [
+    "b1h1"
+   ],
+   "say": {
+    "kid": "One more: checkmate with the rook, and watch out for stalemate.",
+    "adult": "Task: checkmate in one move with the rook."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The white king closes the two squares next to it, and the rook does the rest.",
+    "adult": "Correct! The rook attacks along the h file, and the white king covers the other squares."
+   },
+   "onWrong": {
+    "kid": "The king has an escape square, or there is no check. Look for a line to attack it from.",
+    "adult": "Not checkmate. Attack the king with the rook along a line it can't escape from."
+   }
+  }
+ ]
+}

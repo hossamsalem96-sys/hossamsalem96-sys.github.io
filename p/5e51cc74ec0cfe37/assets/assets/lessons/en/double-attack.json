@@ -1,0 +1,129 @@
+{
+ "skillId": "double-attack",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "One move attacks two pieces",
+  "adult": "Double attack: two targets in one move"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "one-attack",
+   "type": "show",
+   "fen": "6k1/5pp1/7p/1n6/8/8/5PPP/1R4K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "If you attack only one piece, Black just moves it away, and that's it.",
+    "adult": "An attack on one piece is easy to answer: the piece moves away, and the threat is gone."
+   },
+   "highlights": [
+    "b5"
+   ],
+   "arrows": [
+    [
+     "b1",
+     "b5"
+    ]
+   ]
+  },
+  {
+   "id": "two-attacks",
+   "type": "show",
+   "fen": "6k1/5pp1/7p/n6b/8/8/5PPP/3R2K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "But here the rook attacks the knight and the bishop together! Black can save only one of them.",
+    "adult": "Rd5 attacks two unprotected pieces. This is a double attack. Black can save only one."
+   },
+   "move": "d1d5",
+   "arrows": [
+    [
+     "d5",
+     "a5"
+    ],
+    [
+     "d5",
+     "h5"
+    ]
+   ]
+  },
+  {
+   "id": "check-attack",
+   "type": "show",
+   "fen": "4k3/8/8/8/1n6/8/5PPP/3Q2K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Even stronger: check the king and attack a piece at the same time! Black must deal with the check, and then the queen takes the knight.",
+    "adult": "Check plus attack: after Qa4+, Black must answer the check, so the knight on b4 is lost."
+   },
+   "move": "d1a4",
+   "arrows": [
+    [
+     "a4",
+     "b4"
+    ]
+   ]
+  },
+  {
+   "id": "queen-double",
+   "type": "move",
+   "fen": "6k1/5pp1/1p5p/1n5b/8/8/3Q1PPP/5K2 w - - 0 1",
+   "moves": [
+    "d2d5"
+   ],
+   "say": {
+    "kid": "Let's move the queen to a square where it attacks the knight and the bishop together!",
+    "adult": "Your task: a double attack with the queen on both pieces in one move."
+   },
+   "onCorrect": {
+    "kid": "Great move! The queen attacks both, and Black will lose one of them.",
+    "adult": "Correct! Qd5 is a double attack on b5 and h5."
+   },
+   "onWrong": {
+    "kid": "Not quite. Look along the row where the knight and the bishop stand, and find a square there the queen can reach.",
+    "adult": "Not that one. The answer is on the 5th rank, between the two pieces."
+   }
+  },
+  {
+   "id": "rook-double",
+   "type": "move",
+   "fen": "6k1/5pp1/7p/8/n6b/8/5PPP/3R2K1 w - - 0 1",
+   "moves": [
+    "d1d4"
+   ],
+   "say": {
+    "kid": "Now with the rook: let's attack the knight and the bishop together!",
+    "adult": "Your task: attack both pieces with the rook."
+   },
+   "onCorrect": {
+    "kid": "Great! The rook attacks both.",
+    "adult": "Correct! Rd4 attacks a4 and h4."
+   },
+   "onWrong": {
+    "kid": "Not that one. The knight and the bishop are on the same row. Put the rook on a square between them.",
+    "adult": "Not that one. Both pieces are on the 4th rank."
+   }
+  },
+  {
+   "id": "bishop-check",
+   "type": "move",
+   "fen": "6k1/6pp/5p2/8/8/5B2/r4PPP/6K1 w - - 0 1",
+   "moves": [
+    "f3d5"
+   ],
+   "say": {
+    "kid": "The bishop can give check and attack the rook at the same time. Where?",
+    "adult": "Your task: check with the bishop and attack the rook too."
+   },
+   "onCorrect": {
+    "kid": "Great move! It's check, and after the king moves, the bishop takes the rook.",
+    "adult": "Correct! Bd5+, then Bxa2."
+   },
+   "onWrong": {
+    "kid": "Not that one. Find a square where the bishop sees the king and the rook together.",
+    "adult": "Not that one. The bishop must see g8 and a2 from the same square."
+   }
+  }
+ ]
+}

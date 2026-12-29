@@ -1,0 +1,105 @@
+{
+ "skillId": "check",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "What is check?",
+  "adult": "Attacking the king: check"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "what",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+   "durationMs": 8000,
+   "say": {
+    "kid": "When a piece attacks the king, we call it \"check\". The king must get safe right away!",
+    "adult": "Check is an attack on the king. The other player must get the king out of danger on the very next move. Here the rook gives check from a8."
+   },
+   "move": "a1a8"
+  },
+  {
+   "id": "bishop",
+   "type": "show",
+   "fen": "4k3/8/8/1B6/8/8/7P/4K3 b - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "The bishop attacks the black king on the slant. This is check.",
+    "adult": "The bishop on b5 gives check to the black king on e8 along the diagonal."
+   },
+   "arrows": [
+    [
+     "b5",
+     "e8"
+    ]
+   ],
+   "highlights": [
+    "e8"
+   ]
+  },
+  {
+   "id": "rook-check",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/8/8/1R2K3 w - - 0 1",
+   "moves": [
+    "b1b8"
+   ],
+   "say": {
+    "kid": "Your turn: give check with the rook.",
+    "adult": "Task: give check with the rook."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The black king is in check now.",
+    "adult": "Correct! The 8th rank is open for the rook."
+   },
+   "onWrong": {
+    "kid": "The rook must attack the king itself. Try the king's row.",
+    "adult": "The king is on the 8th rank, and the rook attacks it from there."
+   }
+  },
+  {
+   "id": "queen-check",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/8/3P4/3QK3 w - - 0 1",
+   "moves": [
+    "d1a4",
+    "d1h5",
+    "d1e2"
+   ],
+   "say": {
+    "kid": "Check with the queen! There is more than one way.",
+    "adult": "Task: give check with the queen. There are several correct answers."
+   },
+   "onCorrect": {
+    "kid": "Great! The queen gives check.",
+    "adult": "Excellent! That move is check."
+   },
+   "onWrong": {
+    "kid": "This move doesn't attack the king. Look for a line that reaches it.",
+    "adult": "This move doesn't attack the king. You need a straight or diagonal line that reaches it."
+   }
+  },
+  {
+   "id": "knight-check",
+   "type": "move",
+   "fen": "4k3/8/8/8/4N3/8/7P/4K3 w - - 0 1",
+   "moves": [
+    "e4d6",
+    "e4f6"
+   ],
+   "say": {
+    "kid": "Last one: check with the knight!",
+    "adult": "Last task: give check with the knight."
+   },
+   "onCorrect": {
+    "kid": "Great! A knight's check can't be blocked.",
+    "adult": "Correct! A knight's check can't be blocked by a piece, because the knight jumps."
+   },
+   "onWrong": {
+    "kid": "Remember the L shape. The knight must reach the king with its jump.",
+    "adult": "The knight must stand on a square where it attacks the king with an L jump."
+   }
+  }
+ ]
+}

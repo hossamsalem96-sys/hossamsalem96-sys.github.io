@@ -1,0 +1,127 @@
+{
+ "skillId": "control-the-center",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The center first",
+  "adult": "Controlling the center"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "center",
+   "type": "show",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "These four squares in the middle are the center. They are the most important part of the board. When you control them, your pieces move freely.",
+    "adult": "The center is the squares d4, e4, d5 and e5. Pieces in the center reach every side of the board quickly. That is why games often start with a center pawn, like e4."
+   },
+   "move": "e2e4",
+   "highlights": [
+    "d4",
+    "e4",
+    "d5",
+    "e5"
+   ]
+  },
+  {
+   "id": "knight-center",
+   "type": "show",
+   "fen": "4k3/8/8/8/3N4/8/7P/N3K3 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A knight in the middle can reach 8 squares. A knight in the corner can reach only 2!",
+    "adult": "The knight on d4 controls 8 squares, but the knight on a1 controls only 2. Pieces are stronger in the center."
+   },
+   "highlights": [
+    "b3",
+    "b5",
+    "c2",
+    "c6",
+    "e2",
+    "e6",
+    "f3",
+    "f5"
+   ]
+  },
+  {
+   "id": "develop-to-center",
+   "type": "show",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The knight comes out toward the middle, not to the edge. Here it also attacks the black pawn.",
+    "adult": "Nf3 brings a piece out toward the center and attacks the pawn on e5 at the same time."
+   },
+   "move": "g1f3",
+   "arrows": [
+    [
+     "f3",
+     "e5"
+    ]
+   ]
+  },
+  {
+   "id": "first-move",
+   "type": "move",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "moves": [
+    "e2e4",
+    "d2d4"
+   ],
+   "say": {
+    "kid": "Your turn! Let's start with a middle pawn and move it two squares.",
+    "adult": "Your task: start with one of the center pawns, two squares forward."
+   },
+   "onCorrect": {
+    "kid": "Great move! A pawn in the middle on your very first move.",
+    "adult": "Correct! A center pawn two squares forward controls important squares."
+   },
+   "onWrong": {
+    "kid": "Not that one. Move the pawn on e2 or d2 two squares.",
+    "adult": "Not that move. Play e4 or d4."
+   }
+  },
+  {
+   "id": "knight-attack",
+   "type": "move",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+   "moves": [
+    "g1f3"
+   ],
+   "say": {
+    "kid": "Let's bring a knight toward the middle to attack the black pawn on e5.",
+    "adult": "Your task: develop a knight toward the center that attacks e5."
+   },
+   "onCorrect": {
+    "kid": "Great! The knight is in the middle, and it attacks too.",
+    "adult": "Correct! Nf3 develops a piece and puts pressure on e5."
+   },
+   "onWrong": {
+    "kid": "Let's try again. The knight on g1 goes to f3, and from there it attacks e5.",
+    "adult": "Not that move. The knight that can attack e5 is the one on g1, from f3."
+   }
+  },
+  {
+   "id": "pawn-d4",
+   "type": "move",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "moves": [
+    "d2d4"
+   ],
+   "say": {
+    "kid": "Let's put another pawn in the middle by moving it two squares.",
+    "adult": "Your task: play another pawn that fights for the center."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now we have two pawns in the middle.",
+    "adult": "Correct! d4 attacks e5 and opens a path for the bishop."
+   },
+   "onWrong": {
+    "kid": "Not that one. The pawn on d2 moves to d4.",
+    "adult": "Not that move. The move d4 fights for the center."
+   }
+  }
+ ]
+}

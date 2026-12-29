@@ -1,0 +1,341 @@
+{
+ "version": 1,
+ "units": [
+  {
+   "skillId": "board-and-squares",
+   "version": 1
+  },
+  {
+   "skillId": "pawn-moves",
+   "version": 1,
+   "requires": [
+    "board-and-squares"
+   ]
+  },
+  {
+   "skillId": "rook-moves",
+   "version": 1,
+   "requires": [
+    "board-and-squares"
+   ]
+  },
+  {
+   "skillId": "bishop-moves",
+   "version": 1,
+   "requires": [
+    "board-and-squares"
+   ]
+  },
+  {
+   "skillId": "queen-moves",
+   "version": 1,
+   "requires": [
+    "rook-moves",
+    "bishop-moves"
+   ]
+  },
+  {
+   "skillId": "king-moves",
+   "version": 1,
+   "requires": [
+    "board-and-squares"
+   ]
+  },
+  {
+   "skillId": "knight-moves",
+   "version": 1,
+   "requires": [
+    "board-and-squares"
+   ]
+  },
+  {
+   "skillId": "capturing",
+   "version": 1,
+   "requires": [
+    "pawn-moves",
+    "knight-moves",
+    "queen-moves",
+    "king-moves"
+   ]
+  },
+  {
+   "skillId": "piece-values",
+   "version": 1,
+   "requires": [
+    "capturing"
+   ]
+  },
+  {
+   "skillId": "check",
+   "version": 1,
+   "requires": [
+    "capturing"
+   ]
+  },
+  {
+   "skillId": "escaping-check",
+   "version": 1,
+   "requires": [
+    "check"
+   ]
+  },
+  {
+   "skillId": "checkmate",
+   "version": 1,
+   "requires": [
+    "escaping-check"
+   ]
+  },
+  {
+   "skillId": "stalemate",
+   "version": 1,
+   "requires": [
+    "checkmate"
+   ]
+  },
+  {
+   "skillId": "castling",
+   "version": 1,
+   "requires": [
+    "king-moves",
+    "rook-moves",
+    "check"
+   ]
+  },
+  {
+   "skillId": "pawn-promotion",
+   "version": 1,
+   "requires": [
+    "pawn-moves"
+   ]
+  },
+  {
+   "skillId": "en-passant",
+   "version": 1,
+   "requires": [
+    "pawn-moves",
+    "capturing"
+   ]
+  },
+  {
+   "skillId": "control-the-center",
+   "version": 1,
+   "requires": [
+    "piece-values"
+   ]
+  },
+  {
+   "skillId": "develop-pieces",
+   "version": 1,
+   "requires": [
+    "control-the-center"
+   ]
+  },
+  {
+   "skillId": "king-safety",
+   "version": 1,
+   "requires": [
+    "castling"
+   ]
+  },
+  {
+   "skillId": "back-rank-mate",
+   "version": 1,
+   "requires": [
+    "checkmate",
+    "king-safety"
+   ]
+  },
+  {
+   "skillId": "mate-with-two-rooks",
+   "version": 1,
+   "requires": [
+    "checkmate"
+   ]
+  },
+  {
+   "skillId": "mate-with-queen",
+   "version": 1,
+   "requires": [
+    "mate-with-two-rooks"
+   ]
+  },
+  {
+   "skillId": "defending-pieces",
+   "version": 1,
+   "requires": [
+    "piece-values"
+   ]
+  },
+  {
+   "skillId": "trading-pieces",
+   "version": 1,
+   "requires": [
+    "piece-values",
+    "defending-pieces"
+   ]
+  },
+  {
+   "skillId": "double-attack",
+   "version": 1,
+   "requires": [
+    "defending-pieces"
+   ]
+  },
+  {
+   "skillId": "fork",
+   "version": 1,
+   "requires": [
+    "double-attack"
+   ]
+  },
+  {
+   "skillId": "pin",
+   "version": 1,
+   "requires": [
+    "double-attack"
+   ]
+  },
+  {
+   "skillId": "skewer",
+   "version": 1,
+   "requires": [
+    "pin"
+   ]
+  },
+  {
+   "skillId": "discovered-attack",
+   "version": 1,
+   "requires": [
+    "double-attack"
+   ]
+  },
+  {
+   "skillId": "removing-the-defender",
+   "version": 1,
+   "requires": [
+    "defending-pieces",
+    "double-attack"
+   ]
+  },
+  {
+   "skillId": "counting-attackers",
+   "version": 1,
+   "requires": [
+    "trading-pieces"
+   ]
+  },
+  {
+   "skillId": "mate-in-one-patterns",
+   "version": 1,
+   "requires": [
+    "back-rank-mate",
+    "fork"
+   ]
+  },
+  {
+   "skillId": "mate-in-two",
+   "version": 1,
+   "requires": [
+    "mate-in-one-patterns"
+   ]
+  },
+  {
+   "skillId": "king-and-pawn-endgame",
+   "version": 1,
+   "requires": [
+    "pawn-promotion"
+   ]
+  },
+  {
+   "skillId": "opposition",
+   "version": 1,
+   "requires": [
+    "king-and-pawn-endgame"
+   ]
+  },
+  {
+   "skillId": "rook-endgame-basics",
+   "version": 1,
+   "requires": [
+    "opposition"
+   ]
+  },
+  {
+   "skillId": "simple-plans",
+   "version": 1,
+   "requires": [
+    "develop-pieces",
+    "counting-attackers"
+   ]
+  },
+  {
+   "skillId": "converting-an-advantage",
+   "version": 1,
+   "requires": [
+    "simple-plans",
+    "trading-pieces"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "skills": [
+    "board-and-squares",
+    "pawn-moves",
+    "rook-moves",
+    "bishop-moves",
+    "queen-moves",
+    "king-moves",
+    "knight-moves",
+    "capturing",
+    "piece-values",
+    "check",
+    "escaping-check"
+   ]
+  },
+  {
+   "level": 2,
+   "skills": [
+    "checkmate",
+    "stalemate",
+    "castling",
+    "pawn-promotion",
+    "en-passant",
+    "control-the-center",
+    "develop-pieces",
+    "king-safety",
+    "back-rank-mate",
+    "mate-with-two-rooks",
+    "mate-with-queen"
+   ]
+  },
+  {
+   "level": 3,
+   "skills": [
+    "defending-pieces",
+    "trading-pieces",
+    "double-attack",
+    "fork",
+    "pin",
+    "skewer",
+    "discovered-attack",
+    "removing-the-defender"
+   ]
+  },
+  {
+   "level": 4,
+   "skills": [
+    "counting-attackers",
+    "mate-in-one-patterns",
+    "mate-in-two",
+    "king-and-pawn-endgame",
+    "opposition",
+    "rook-endgame-basics",
+    "simple-plans",
+    "converting-an-advantage"
+   ]
+  }
+ ]
+}

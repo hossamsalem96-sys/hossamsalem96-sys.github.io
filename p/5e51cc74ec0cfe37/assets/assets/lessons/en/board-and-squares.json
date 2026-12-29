@@ -1,0 +1,148 @@
+{
+ "skillId": "board-and-squares",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Meet the board",
+  "adult": "The board and square names"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "intro",
+   "type": "show",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Hello! This is the chess board. It has 64 squares, light and dark in turn.",
+    "adult": "The chess board has 64 squares in eight rows and eight columns. The colors change from light to dark in turn."
+   }
+  },
+  {
+   "id": "corner",
+   "type": "show",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "durationMs": 6000,
+   "highlights": [
+    "h1"
+   ],
+   "say": {
+    "kid": "Remember: the square in the near right corner is always light.",
+    "adult": "When you set up the board, the near right corner square is light. This square is h1."
+   }
+  },
+  {
+   "id": "files",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "highlights": [
+    "a1",
+    "b1",
+    "c1",
+    "d1",
+    "e1",
+    "f1",
+    "g1",
+    "h1"
+   ],
+   "say": {
+    "kid": "Each column has a letter. We start with a on the left and end with h on the right.",
+    "adult": "The files are the up-and-down lines. They are named with the letters a to h, from left to right."
+   }
+  },
+  {
+   "id": "ranks",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "highlights": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+   ],
+   "say": {
+    "kid": "Each row has a number. Row 1 is close to you, and row 8 is on the far side.",
+    "adult": "The ranks are the side-to-side lines. They are numbered from 1 on your side to 8 on your opponent's side."
+   }
+  },
+  {
+   "id": "name",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "highlights": [
+    "e4"
+   ],
+   "say": {
+    "kid": "A square's name is the file letter, then the rank number. The lit square is e4.",
+    "adult": "We write the file letter first, then the rank number. So the lit square is e4."
+   }
+  },
+  {
+   "id": "find-d5",
+   "type": "find",
+   "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+   "squares": [
+    "d5"
+   ],
+   "say": {
+    "kid": "Your turn! Where is the square d5?",
+    "adult": "Task: tap the square d5."
+   },
+   "onCorrect": {
+    "kid": "Great! That is d5.",
+    "adult": "Correct! This is the square d5."
+   },
+   "onWrong": {
+    "kid": "That's okay. First find the d file, then go up to rank 5.",
+    "adult": "Not this square. Follow the d file up until you reach the 5th rank."
+   }
+  },
+  {
+   "id": "find-a8",
+   "type": "find",
+   "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+   "squares": [
+    "a8"
+   ],
+   "say": {
+    "kid": "Now: where is a8? It is in the far left corner.",
+    "adult": "Task: tap the square a8."
+   },
+   "onCorrect": {
+    "kid": "Excellent! You found the corner fast.",
+    "adult": "Correct! The square a8 is in the far left corner."
+   },
+   "onWrong": {
+    "kid": "Not this one. The a file is the first file on the left, and rank 8 is the farthest row.",
+    "adult": "The a file is the first file on the left, and the 8th rank is the last rank, on your opponent's side."
+   }
+  },
+  {
+   "id": "find-f3",
+   "type": "find",
+   "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+   "squares": [
+    "f3"
+   ],
+   "say": {
+    "kid": "Last question: where is f3?",
+    "adult": "Last task: tap the square f3."
+   },
+   "onCorrect": {
+    "kid": "Great! Square names are easy now.",
+    "adult": "Correct! Now you can read square names with confidence."
+   },
+   "onWrong": {
+    "kid": "That's okay. The f file is the third from the right, and rank 3 is close to you.",
+    "adult": "Let's check: f is the sixth file from the left, and 3 is the third rank from your side."
+   }
+  }
+ ]
+}

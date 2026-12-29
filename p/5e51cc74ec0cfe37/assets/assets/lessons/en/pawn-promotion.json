@@ -1,0 +1,121 @@
+{
+ "skillId": "pawn-promotion",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The pawn becomes a queen",
+  "adult": "Promotion: the pawn on the last rank"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "what",
+   "type": "show",
+   "fen": "8/1P2k3/8/8/8/8/8/4K3 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "When a pawn reaches the last row, it turns into a stronger piece. You choose the piece. Most of the time, you choose the queen!",
+    "adult": "This is promotion. When a pawn reaches the last rank, it turns at once into a queen, rook, bishop or knight. The queen is the usual choice, because it is the strongest piece. Here the pawn moves from b7 to b8 and becomes a queen."
+   },
+   "move": "b7b8q",
+   "highlights": [
+    "b8"
+   ]
+  },
+  {
+   "id": "black-too",
+   "type": "show",
+   "fen": "8/8/8/8/8/5k2/6p1/4K3 b - - 0 1",
+   "durationMs": 8000,
+   "say": {
+    "kid": "Black pawns promote too. But they move down the board until they reach rank 1.",
+    "adult": "Black pawns move the other way, so Black promotes on the 1st rank. Here the pawn moves from g2 to g1 and becomes a queen."
+   },
+   "move": "g2g1q",
+   "highlights": [
+    "g1"
+   ]
+  },
+  {
+   "id": "by-capture",
+   "type": "show",
+   "fen": "r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A pawn can capture a piece diagonally on the last row and promote in the same move. Here it took the rook and became a queen!",
+    "adult": "Promotion can come with a diagonal capture: the pawn on b7 captures the rook on a8 and becomes a queen in the same move."
+   },
+   "move": "b7a8q",
+   "highlights": [
+    "a8"
+   ],
+   "arrows": [
+    [
+     "b7",
+     "a8"
+    ]
+   ]
+  },
+  {
+   "id": "promote",
+   "type": "move",
+   "fen": "8/4P1k1/8/8/8/8/8/K7 w - - 0 1",
+   "moves": [
+    "e7e8q"
+   ],
+   "say": {
+    "kid": "Your turn! Move the pawn to the last row, then choose the queen.",
+    "adult": "Your task: promote the pawn to a queen on e8."
+   },
+   "onCorrect": {
+    "kid": "Great move! Now we have a new queen.",
+    "adult": "Correct! The pawn is now a queen on e8."
+   },
+   "onWrong": {
+    "kid": "Not yet. The pawn moves up to rank 8, then you choose the queen.",
+    "adult": "Not that move. Play e7 to e8 and choose the queen."
+   }
+  },
+  {
+   "id": "capture-promote",
+   "type": "move",
+   "fen": "2rn2k1/3P4/8/8/8/8/8/6K1 w - - 0 1",
+   "moves": [
+    "d7c8q"
+   ],
+   "say": {
+    "kid": "The square in front of the pawn is blocked. Is there another way to get a new queen?",
+    "adult": "The square d8 in front of the pawn is taken by a knight. Your task: promote the pawn to a queen another way."
+   },
+   "onCorrect": {
+    "kid": "Great! We took the rook, and the pawn became a queen in one move.",
+    "adult": "Correct! A diagonal capture on c8 and a promotion in the same move."
+   },
+   "onWrong": {
+    "kid": "Not that one. The knight stands in front of the pawn, but the pawn can capture diagonally. Then choose the queen.",
+    "adult": "Not that move. d8 is blocked, but a diagonal capture onto the 8th rank is also a promotion. Choose the queen."
+   }
+  },
+  {
+   "id": "promote-mate",
+   "type": "move",
+   "fen": "6k1/1P3ppp/8/8/8/8/8/6K1 w - - 0 1",
+   "moves": [
+    "b7b8q",
+    "b7b8r"
+   ],
+   "say": {
+    "kid": "Last challenge: promote the pawn to a piece that gives checkmate in the same move.",
+    "adult": "Your task: promote with checkmate right away."
+   },
+   "onCorrect": {
+    "kid": "Amazing! The new piece gave checkmate at once.",
+    "adult": "Excellent! The new piece on b8 gives checkmate, because the black pawns stop their own king from escaping."
+   },
+   "onWrong": {
+    "kid": "So close! You need a new piece that moves along the whole of rank 8.",
+    "adult": "Not that move. Promoting on b8 to a queen or a rook closes the 8th rank to the king."
+   }
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "skillId": "skewer",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The skewer: win the piece behind",
+  "adult": "The skewer and how to use it"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "idea",
+   "type": "show",
+   "fen": "R7/8/8/3k4/8/8/3q4/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "A skewer is the opposite of a pin: the more valuable piece is in front, and the other one is behind it. The rook gives check to the king, and the queen stands behind the king.",
+    "adult": "A skewer: you attack a more valuable piece in front. When it moves away, you take what was behind it. Here Rd8+ hits the king and the queen."
+   },
+   "move": "a8d8",
+   "arrows": [
+    [
+     "d8",
+     "d2"
+    ]
+   ]
+  },
+  {
+   "id": "take",
+   "type": "show",
+   "fen": "3R4/8/8/8/4k3/8/3q4/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The king must move out of check, so the rook takes the queen that was behind it!",
+    "adult": "The king moved away, and Rxd2 wins the queen."
+   },
+   "move": "d8d2"
+  },
+  {
+   "id": "pin-or-skewer",
+   "type": "show",
+   "fen": "4k3/8/2n5/1B6/8/8/5PPP/6K1 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Let's remember the difference: in a pin, the cheaper piece is in front. In a skewer, the more valuable piece is in front.",
+    "adult": "The difference: pin = cheaper piece in front, more valuable piece behind. Skewer = more valuable piece in front, cheaper piece behind."
+   },
+   "arrows": [
+    [
+     "b5",
+     "e8"
+    ]
+   ]
+  },
+  {
+   "id": "bishop-skewer",
+   "type": "move",
+   "fen": "6r1/8/8/3k4/8/8/5PPP/3B2K1 w - - 0 1",
+   "moves": [
+    "d1b3"
+   ],
+   "say": {
+    "kid": "Let's make a skewer with the bishop: check the king, with the rook behind it!",
+    "adult": "Your task: a bishop skewer, king first and then the rook."
+   },
+   "onCorrect": {
+    "kid": "Great move! The king moves away, then the bishop takes the rook.",
+    "adult": "Correct! Bb3+, and next Bxg8."
+   },
+   "onWrong": {
+    "kid": "Not that one. Look for a diagonal that joins the king and the rook.",
+    "adult": "Not that one. The b3–g8 diagonal joins the king and the rook."
+   }
+  },
+  {
+   "id": "queen-skewer",
+   "type": "move",
+   "fen": "8/8/8/4k2r/6p1/8/Q4PPP/6K1 w - - 0 1",
+   "moves": [
+    "a2a5"
+   ],
+   "say": {
+    "kid": "Now with the queen: check the king, with the rook behind it on the same rank!",
+    "adult": "Your task: a queen skewer on the 5th rank."
+   },
+   "onCorrect": {
+    "kid": "Well done! The king moves away, then the queen takes the rook.",
+    "adult": "Correct! Qa5+, then Qxh5."
+   },
+   "onWrong": {
+    "kid": "Not that one. The king and the rook are on one rank. Come at them from the other side.",
+    "adult": "Not that one. The check comes along the 5th rank, from the a-file."
+   }
+  },
+  {
+   "id": "rook-skewer",
+   "type": "move",
+   "fen": "8/8/8/8/2k4q/8/5PPP/R5K1 w - - 0 1",
+   "moves": [
+    "a1a4"
+   ],
+   "say": {
+    "kid": "Let's make a skewer with the rook on the king and the queen!",
+    "adult": "Your task: a rook skewer that wins the queen."
+   },
+   "onCorrect": {
+    "kid": "Great move! The king moves away, then the rook takes the queen.",
+    "adult": "Correct! Ra4+, then Rxh4 wins the queen."
+   },
+   "onWrong": {
+    "kid": "Not that one. The king and the queen are on one rank. Move the rook to that rank.",
+    "adult": "Not that one. The rook belongs on the 4th rank."
+   }
+  }
+ ]
+}

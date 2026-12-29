@@ -1,0 +1,105 @@
+{
+ "skillId": "converting-an-advantage",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "Keep going until you win",
+  "adult": "Turning an advantage into a win"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "trade",
+   "type": "show",
+   "fen": "3rk3/5ppp/8/8/8/2N5/5PPP/3R2K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Are you a knight ahead? Trade pieces. The fewer pieces left, the more the extra knight matters.",
+    "adult": "When you are ahead in material, trade pieces, not pawns. Here: Rxd8+."
+   },
+   "move": "d1d8"
+  },
+  {
+   "id": "recapture",
+   "type": "show",
+   "fen": "3Rk3/5ppp/8/8/8/2N5/5PPP/6K1 b - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The king takes the rook, and the trade is done.",
+    "adult": "Kxd8: the trade is done, and White still has the extra knight."
+   },
+   "move": "e8d8"
+  },
+  {
+   "id": "passed-pawn",
+   "type": "show",
+   "fen": "8/5kpp/8/P7/8/8/5PPP/6K1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "After the trades, a pawn with nothing in front of it walks toward the end of the board, and the black king has to chase it.",
+    "adult": "The passed pawn moves forward: a6. Every step puts more pressure on Black."
+   },
+   "move": "a5a6"
+  },
+  {
+   "id": "trade-rooks",
+   "type": "move",
+   "fen": "2rk4/5ppp/8/8/8/4N3/5PPP/2R3K1 w - - 0 1",
+   "moves": [
+    "c1c8"
+   ],
+   "say": {
+    "kid": "White is a knight ahead. Let's trade rooks!",
+    "adult": "Your task: trade rooks while you are ahead."
+   },
+   "onCorrect": {
+    "kid": "Great move! There are fewer pieces now, and you still have the extra knight.",
+    "adult": "Correct! Rxc8+, then Kxc8."
+   },
+   "onWrong": {
+    "kid": "Not that one. The white rook takes the black rook.",
+    "adult": "Not that one. The answer is Rxc8+."
+   }
+  },
+  {
+   "id": "push-passed",
+   "type": "move",
+   "fen": "8/5kpp/8/1P6/8/8/5PPP/6K1 w - - 0 1",
+   "moves": [
+    "b5b6"
+   ],
+   "say": {
+    "kid": "This pawn has nothing in front of it. Push it!",
+    "adult": "Your task: push the passed pawn."
+   },
+   "onCorrect": {
+    "kid": "Well done! The pawn is closer to promotion.",
+    "adult": "Correct! b6."
+   },
+   "onWrong": {
+    "kid": "Not that one. Push the pawn on b5.",
+    "adult": "Not that one. The passed pawn is the one on b5."
+   }
+  },
+  {
+   "id": "trade-queens",
+   "type": "move",
+   "fen": "5k2/4qppp/8/8/8/2N5/4QPPP/6K1 w - - 0 1",
+   "moves": [
+    "e2e7"
+   ],
+   "say": {
+    "kid": "White is a knight ahead. Let's trade queens!",
+    "adult": "Your task: trade queens while you are ahead."
+   },
+   "onCorrect": {
+    "kid": "Great move! With the queens gone, the extra knight wins.",
+    "adult": "Correct! Qxe7+, then Kxe7."
+   },
+   "onWrong": {
+    "kid": "Not that one. The white queen takes the black queen.",
+    "adult": "Not that one. The answer is Qxe7+."
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "skillId": "mate-with-queen",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The queen gives checkmate",
+  "adult": "Checkmate with queen and king"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "box",
+   "type": "show",
+   "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The queen stands a knight's jump away from the black king. This makes a box around the king, and the box gets smaller with every move.",
+    "adult": "Qd3: the queen is a knight's move away from the king, so it traps the king in a box. With each move the box gets smaller, until the king reaches the edge."
+   },
+   "move": "d1d3",
+   "highlights": [
+    "d3",
+    "e5"
+   ]
+  },
+  {
+   "id": "stalemate-trap",
+   "type": "show",
+   "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "Careful! If the queen goes to g6, the black king has no move, and it is not in check. This is stalemate, and the game ends in a draw!",
+    "adult": "The stalemate trap: after Qg6, Black has no legal move and the king is not in check, so the game ends in a draw."
+   },
+   "move": "g1g6",
+   "highlights": [
+    "h8"
+   ]
+  },
+  {
+   "id": "king-helps",
+   "type": "show",
+   "fen": "4k3/8/4K3/8/8/8/8/7Q w - - 0 1",
+   "durationMs": 9000,
+   "say": {
+    "kid": "The queen alone is not enough to win. The white king comes in front of the black king, then the queen gives checkmate.",
+    "adult": "The king helps: the king on e6 covers the 7th-rank squares in front of the black king, then Qh8 is checkmate."
+   },
+   "move": "h1h8",
+   "arrows": [
+    [
+     "h1",
+     "h8"
+    ]
+   ]
+  },
+  {
+   "id": "mate-two-ways",
+   "type": "move",
+   "fen": "6k1/8/6K1/8/8/8/8/Q7 w - - 0 1",
+   "moves": [
+    "a1a8",
+    "a1g7"
+   ],
+   "say": {
+    "kid": "Your turn! The white king stands in front of the black king. Your task: checkmate with the queen.",
+    "adult": "Your task: give checkmate with the queen."
+   },
+   "onCorrect": {
+    "kid": "Great move! Checkmate. There are two ways: on a8 or on g7.",
+    "adult": "Correct! Both Qa8 and Qg7 are checkmate."
+   },
+   "onWrong": {
+    "kid": "Not that one. The queen goes to the last row, or next to the black king where the white king protects it.",
+    "adult": "Not that move. The answer is Qa8 or Qg7. Watch out: Qf6 is stalemate."
+   }
+  },
+  {
+   "id": "mate-corner",
+   "type": "move",
+   "fen": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
+   "moves": [
+    "g1g8"
+   ],
+   "say": {
+    "kid": "The black king is stuck in the corner. Your task: checkmate with the queen, with no stalemate!",
+    "adult": "The black king is in the corner of the board. Your task: give checkmate without falling into stalemate."
+   },
+   "onCorrect": {
+    "kid": "Great! The game ended with checkmate in the corner.",
+    "adult": "Correct! Qg8 gives checkmate in the corner."
+   },
+   "onWrong": {
+    "kid": "Not yet. The queen goes up to the top row of the board.",
+    "adult": "Not that move. Qg8 is checkmate, while Qg3 or Qh2 is stalemate."
+   }
+  },
+  {
+   "id": "no-stalemate",
+   "type": "move",
+   "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+   "moves": [
+    "g1g7"
+   ],
+   "say": {
+    "kid": "This is the same position we saw a moment ago! This time, give checkmate, not stalemate.",
+    "adult": "The same trap position: give checkmate instead of stalemate."
+   },
+   "onCorrect": {
+    "kid": "Great move! The queen is next to the black king, and the white king protects it: checkmate.",
+    "adult": "Correct! Qg7 is checkmate, and the king protects the queen."
+   },
+   "onWrong": {
+    "kid": "Not that one. Put the queen next to the black king, on a square the white king protects.",
+    "adult": "Not that move. The answer is Qg7; the white king on f6 protects the queen."
+   }
+  }
+ ]
+}

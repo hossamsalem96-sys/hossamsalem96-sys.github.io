@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "alone",
+      "books": [
+        {
+          "id": "al-akhlaq",
+          "title": "الأخلاق والسير",
+          "author": "ابن حزم",
+          "moreParts": true,
+          "parts": [
+            { "id": "01", "title": "الشيء الوحيد الذي يريده الجميع", "seconds": 404 },
+            { "id": "02", "title": "كلام الناس له أربعة أبواب", "seconds": 395 }
+          ]
+        }
+      ]
+    },
+    { "id": "home", "books": [] },
+    { "id": "family", "books": [] },
+    { "id": "children", "books": [] }
+  ]
+}

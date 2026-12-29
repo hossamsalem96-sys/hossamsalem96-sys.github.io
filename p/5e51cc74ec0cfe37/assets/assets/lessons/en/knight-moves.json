@@ -1,0 +1,116 @@
+{
+ "skillId": "knight-moves",
+ "version": 1,
+ "dialect": "en",
+ "title": {
+  "kid": "The knight and its L jump",
+  "adult": "How the knight moves"
+ },
+ "requiredCorrect": 3,
+ "steps": [
+  {
+   "id": "meet",
+   "type": "show",
+   "fen": "4k3/8/8/8/3N4/8/7P/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "This is the knight. It moves in a different way from the other pieces: in the shape of the letter L.",
+    "adult": "The knight moves in an L shape: two squares in one direction, then one square to the side."
+   },
+   "highlights": [
+    "d4"
+   ]
+  },
+  {
+   "id": "targets",
+   "type": "show",
+   "fen": "4k3/8/8/8/3N4/8/7P/4K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "Look at these squares. The knight can reach each one of them.",
+    "adult": "The lit squares are all the knight's possible moves from d4. There are eight."
+   },
+   "highlights": [
+    "c6",
+    "e6",
+    "f5",
+    "f3",
+    "e2",
+    "c2",
+    "b3",
+    "b5"
+   ]
+  },
+  {
+   "id": "jump",
+   "type": "show",
+   "fen": "4k3/8/8/8/8/8/PPP5/1N2K3 w - - 0 1",
+   "durationMs": 7000,
+   "say": {
+    "kid": "And the knight is the only piece that jumps over other pieces!",
+    "adult": "The knight is the only piece that can jump over pieces in its way. Here it jumps over the pawns to c3."
+   },
+   "move": "b1c3"
+  },
+  {
+   "id": "take-c3",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/2p5/8/1N2K3 w - - 0 1",
+   "moves": [
+    "b1c3"
+   ],
+   "say": {
+    "kid": "Your turn! The knight can capture the pawn.",
+    "adult": "Task: capture the pawn with the knight."
+   },
+   "onCorrect": {
+    "kid": "Great! That's your first L jump.",
+    "adult": "Correct! From b1 to c3."
+   },
+   "onWrong": {
+    "kid": "Remember the L: two squares forward, then one square to the side.",
+    "adult": "The knight moves two squares, then one square to the side."
+   }
+  },
+  {
+   "id": "take-e5",
+   "type": "move",
+   "fen": "4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1",
+   "moves": [
+    "f3e5"
+   ],
+   "say": {
+    "kid": "One more: where is the pawn?",
+    "adult": "Again: capture the pawn."
+   },
+   "onCorrect": {
+    "kid": "Excellent! The L is easy now.",
+    "adult": "Correct! A good move."
+   },
+   "onWrong": {
+    "kid": "Two squares up, then one square to the left.",
+    "adult": "From f3 to e5: two squares forward, then one square to the side."
+   }
+  },
+  {
+   "id": "take-a3",
+   "type": "move",
+   "fen": "4k3/8/8/8/8/p7/PPP5/1N2K3 w - - 0 1",
+   "moves": [
+    "b1a3"
+   ],
+   "say": {
+    "kid": "Let's jump the knight over the pawns and capture the black pawn!",
+    "adult": "Task: jump the knight over the pawns and capture the pawn."
+   },
+   "onCorrect": {
+    "kid": "Great! Now you understand how the knight moves.",
+    "adult": "Correct! Nothing stops a knight from jumping."
+   },
+   "onWrong": {
+    "kid": "The knight jumps, so the pawns in front of it don't stop it.",
+    "adult": "The knight may jump, and the target is on a3."
+   }
+  }
+ ]
+}
